@@ -1,0 +1,18 @@
+    Checking the engine for Inkling-2-Mini…
+    Engine for Inkling-2-Mini 0.1.70 (cuda) is installed.
+    Stopping sq-20-128k first: it holds the graphics memory the model's preparation needs…
+    inkling-2-mini SQ-20 is already installed with these choices.
+    Writing this launch's settings…
+    Settings are saved.
+    Starting the engine and loading the model. The first start can take a few minutes.
+    The model is loaded and answering.
+    Ready: http://127.0.0.1:8090
+    Strata is serving.
+
+Strata is serving.
+  This computer  http://127.0.0.1:8090/v1
+  Anthropic apps http://127.0.0.1:8090   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+  Engine log     C:\Users\kevin\AppData\Local\Strata\launch\sq-20-128k.engine.log   (follow it: strata logs --follow)
+  Watch it:    strata monitor --url http://127.0.0.1:8090
+  Connect an app:  strata connect opencode      Stop:  strata launch --stop
+  To keep these settings for next time, add --save-preset NAME.

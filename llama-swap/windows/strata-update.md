@@ -205,14 +205,17 @@ To see whether the new engine is faster here, run `strata-bench-ab.ps1` and add 
 - **Model files are not updated by this procedure.** `UPDATE.bat` printed `[ok] inkling-2-mini-sq-20: up to date` on
   0.2.23, but the file on disk was the 0.2.22 `Inkling-2-Mini-SQ-20.strata` (19,346,685,952 bytes). 0.2.23 offers a
   new `Inkling-2-Mini-SQv2-20.strata` (19.37 GB). `strata launch` shows it as "Update available" and keeps the old
-  file. A new file means editing the `--native` path in `inkling.json`.
+  file. A new file means editing the `--native` path in `inkling.json`. Since 2026-11-28 `inkling.json` points at
+  `Inkling-2-Mini-SQv2-20.strata`.
 - **Drafter:** 0.2.23 replaced DSpark with DFlash 2 (`models\inkling-2-mini\dflash2.safetensors`, 0.55 GB,
-  downloaded by `UPDATE.bat`). `inkling.json` has `"drafting": "off"` from the DSpark measurement (0.99x on the 3090),
-  so DFlash 2 is not used until that is measured again.
+  downloaded by `UPDATE.bat`). `inkling.json` has `"drafting": "dflash2"` (measured 2026-11-28, see
+  `strata-bench.md`). After an update, check that the `engine started` line in `Strata-data\inkling.engine.log` has
+  `--draft dflash2` and that a `[InkDFlash2] DFlash 2 drafter on` line follows. A `--draft` in `args` (for example a
+  `--draft off` copied from a launch config) turns the drafter off.
 - **Conversation memory on the card is at an edge.** At 128K the engine keeps the part of the conversation memory
-  that fits in the VRAM left after the model, and the rest in host RAM. With 4,046 MiB free it kept 48,128 tokens on
-  the card. With 4,000 MiB free (0.2.23, same engine) it kept 32,768. Read the `Auto Host KV Offload` line after a
-  start. The engine's `--kv fp8|k8v8|k8v4` would fit more on the card. Not measured yet.
+  that fits in the VRAM left after the model, and the rest in host RAM. It moves with tens of MiB of free VRAM. With
+  fp16 it kept 48,128 tokens at 4,046 MiB free and 32,768 at 4,000. `inkling.json` uses `--kv fp8`, which kept
+  47,872-49,152 tokens with the drafter on. Read the `Auto Host KV Offload` line after a start.
 
 ## Going back
 

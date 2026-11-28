@@ -107,6 +107,65 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-11-28: Inkling-2-Mini SQv2-20 at 128K: DFlash 2 and fp8 KV (engine strata-inkling 0.1.70)
+
+Strata 0.2.23 brought a new model file (`Inkling-2-Mini-SQv2-20.strata`) and the DFlash 2 drafter
+(`dflash2.safetensors`, replaces DSpark). Four setups, all SQv2-20, 131072 context, `--vision off`,
+`--vram-experts-gb 14.66`, port 8090, llama-swap stopped. One run each, 11-27 23:14 to 11-28 00:11.
+Folder: `bench\results\inkling-sqv2-20-128k-matrix-2026-11-28\` (one subfolder per run with `run-config.json`, the
+engine log, `bench\`, `needles.json`, and the two scripts that ran it).
+
+- A and C were started with `strata launch ... --drafting off --kv fp16|fp8`.
+- B and D are A's and C's run configs with `"drafting": "dflash2"` and launch's `--draft off` removed, started with
+  `strata.py serve --profile` (as llama-swap does). **launch bug:** `--drafting dflash2` keeps a `--draft off` that
+  is already in the run config it starts from (from an earlier `--drafting off` run, or from setup's own
+  `strata-inkling-2-mini-sq-20.json`). The engine then starts without a drafter. Check the `engine started` line
+  for `--draft dflash2`.
+
+| Metric | A: off, fp16 | B: DFlash 2, fp16 | C: off, fp8 | D: DFlash 2, fp8 |
+| --- | ---: | ---: | ---: | ---: |
+| conversation memory on the card (tokens) | 32,000 | 25,856 | 67,584 | 49,152 |
+| chat decode tok/s | 81.1 | 97.6 | 79.3 | 98.2 |
+| chat decode min-max | 80.3-81.3 | 91.1-169.6 | 78.8-79.8 | 92.6-168.4 |
+| chat first token (s) | 0.10 | 0.10 | 0.10 | 0.11 |
+| 4K prompt tok/s | 2175 | 2136 | 2115 | 2093 |
+| 16K prompt tok/s | 2052 | 2024 | 2024 | 1985 |
+| 32K prompt tok/s | 1883 | 1846 | 1862 | 1832 |
+| 32K first token (s) | 17.14 | 17.49 | 17.33 | 17.62 |
+| agent decode tok/s | 74.2 | 93.9 | 72.5 | 87.4 |
+| agent decode min-max | 71.6-78.3 | 70.3-101.3 | 66.6-74.8 | 65.9-101.6 |
+| agent turn first token (s) | 2.07 | 2.11 | 2.11 | 2.15 |
+| agent cache hit % | 70.9 | 70.8 | 70.9 | 70.8 |
+| drafts accepted | - | 1200 / 1851 | - | 1172 / 1810 |
+
+Long context, `tools\needle_bench.py --lengths 32k,64k,120k --depths 10,50,90`. Median time of the 3 depths:
+
+| Prompt tokens | A | B | C | D |
+| ---: | ---: | ---: | ---: | ---: |
+| 34,461 | 22.5 s | 23.1 s | 22.8 s | 23.1 s |
+| 66,580 | 54.7 s | 56.8 s | 49.9 s | 51.9 s |
+| 125,956 | 139.7 s | 145.9 s | 120.8 s | 126.4 s |
+
+All four found 9 of 9, with the same answer text.
+
+Result: **D (DFlash 2 + fp8) is the best overall.**
+
+- **DFlash 2** decodes about 20% faster (chat 81 to 98 tok/s, agent 74 to 94 with fp16). The drafter takes 432 MiB
+  of VRAM, so less conversation memory fits on the card and long cold prompts read 4-5% slower.
+- **fp8 conversation memory** fits about twice the tokens on the card (32,000 to 67,584 without a drafter). That
+  makes a full 126K prompt about 14% faster (140 to 121 s). Short prompts read 1-3% slower. Precision: the needle
+  answers did not change; no perplexity or coding-quality test was run on Inkling with fp8 alone.
+- **D against A:** decode +18-21%, 126K cold read 10% faster (140 to 126 s), prompts up to 32K 2-4% slower.
+- **The decode gain may be smaller in real use.** The bench runs with thinking off at temperature 0; Hermes coding
+  runs thinking at temperature 1.0. The drafter's spread is wide (66 to 170 tok/s per request).
+- **The memory on the card moves with free VRAM.** Through llama-swap, D's config kept 47,872 tokens on the card
+  (3.38 GiB free) against 49,152 in the bench run (3.41 GiB).
+
+Kept: `Strata-data\inkling.json` is now setup D (SQv2-20, `--kv fp8`, `"drafting": "dflash2"`, no `--draft off`)
+behind llama-swap as model `inkling`. The first request took 16 s including the load. A short coding answer decoded at
+130 tok/s, with 57 of 77 drafted tokens accepted. Before this it ran SQ-20 with fp16 and drafting off (the 11-27
+section below).
+
 ### 2026-11-27: Inkling-2-Mini SQ-20 at 128K (engine strata-inkling 0.1.70)
 
 A different family, not an engine A/B. Goal: coding sessions at 128K or more (Hermes compacts at 75%).

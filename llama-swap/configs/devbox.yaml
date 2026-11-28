@@ -110,7 +110,7 @@ models:
     useModelName: qwen3.8-flash-next-iq3_s
 
   inkling:
-    name: Inkling-2-Mini SQ-20 (Strata, 128K)
+    name: Inkling-2-Mini SQv2-20 (Strata, 128K, fp8 KV, DFlash 2)
     env:
       - PYTHONUTF8=1
       - STRATA_COMPONENTS_DIR=C:\development\ai\Strata\terminal\engine-feed

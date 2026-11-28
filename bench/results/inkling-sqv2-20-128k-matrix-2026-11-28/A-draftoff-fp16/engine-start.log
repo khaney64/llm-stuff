@@ -1,0 +1,6 @@
+[strata] 2026-11-27 23:14:34 engine started: C:\development\ai\Strata\terminal\engine-feed\shapes\inkling2\engine\0.1.70-windows-x86_64-cuda-cuda13\strata-inkling.exe --serve --native C:\development\ai\Strata-data\models\inkling-2-mini\Inkling-2-Mini-SQv2-20.strata --max-context 131072 --kv fp16 --vram-experts-gb 14.66 --draft off
+[InkCUDA] expert codecs (gate_up/down code: count, mean MB): 15/15: 2560, 4.49; 16/16: 512, 8.22;
+[InkCUDA] Loaded C:\development\ai\Strata-data\models\inkling-2-mini\Inkling-2-Mini-SQv2-20.strata (SQ-20): trunk=3.67 GB (0.93s), experts=3072 VRAM / 0 host (3.98s, hyb=0, promo=0, pf_buf=0MB), sm120_tc=0, screen=0
+[InkCUDA] prefill chunk 512 (auto: 3957 MiB free after the experts, 3840 MiB of K/V still to grow, 1 slot(s); --chunk N sets it)
+[InkCUDA] Auto Host KV Offload (kv_fmt=0, 3.70 GiB free VRAM): global KV = 32000 VRAM + 99072 mapped host tokens (3096.0 MiB host RAM, max_ctx=131072)
+[InkCUDA] memory: 3957 MiB free after load, runner+KV took 2212 MiB (max_batch=512), DSpark took 0 MiB, 1745 MiB free now

@@ -1,0 +1,52 @@
+{
+ "exe": "component:strata-inkling",
+ "args": [
+  "--native",
+  "C:\\development\\ai\\Strata-data\\models\\inkling-2-mini\\Inkling-2-Mini-SQv2-20.strata",
+  "--max-context",
+  "131072",
+  "--kv",
+  "fp8",
+  "--vram-experts-gb",
+  "14.66",
+  "--draft",
+  "off"
+ ],
+ "cwd": "C:\\development\\ai\\Strata\\terminal",
+ "tokenizer": "C:\\development\\ai\\Strata-data\\packs\\inkling-2-mini-sq-20\\tokenizer",
+ "model_name": "inkling-2-mini-sq-20",
+ "arch": "inkling2_loop",
+ "log": "C:\\Users\\kevin\\AppData\\Local\\Strata\\launch\\sq-20-128k.engine.log",
+ "lib_dirs": [],
+ "port": 8090,
+ "drafting": "off",
+ "parallel": 1,
+ "gpu": 0,
+ "gpus_asked": true,
+ "open_browser": false,
+ "args_written": [
+  "--native",
+  "C:\\development\\ai\\Strata-data\\models\\inkling-2-mini\\Inkling-2-Mini-SQv2-20.strata",
+  "--max-context",
+  "131072",
+  "--kv",
+  "fp8",
+  "--vram-experts-gb",
+  "14.66",
+  "--draft",
+  "off"
+ ],
+ "host": "127.0.0.1",
+ "args_derived": [
+  "--native",
+  "C:\\development\\ai\\Strata-data\\models\\inkling-2-mini\\Inkling-2-Mini-SQv2-20.strata",
+  "--max-context",
+  "131072",
+  "--kv",
+  "fp8",
+  "--vram-experts-gb",
+  "14.66",
+  "--draft",
+  "off"
+ ]
+}

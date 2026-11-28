@@ -1,0 +1,63 @@
+Using the Strata server already running at http://127.0.0.1:8090.
+Running the suite (about 3-10 minutes) ...
+warming up (not measured) ...
+  calibrated: about 1.42 tokens per word
+chat: 3 short questions x 3 runs, up to 100 new tokens
+  run 1 q1: decode 165.8 tok/s, first token 0.096 s, 100 tokens
+  run 1 q2: decode 96.6 tok/s, first token 0.092 s, 100 tokens
+  run 1 q3: decode 98.5 tok/s, first token 0.116 s, 100 tokens
+  run 2 q1: decode 167.7 tok/s, first token 0.105 s, 100 tokens
+  run 2 q2: decode 92.6 tok/s, first token 0.093 s, 100 tokens
+  run 2 q3: decode 97.8 tok/s, first token 0.108 s, 100 tokens
+  run 3 q1: decode 168.4 tok/s, first token 0.113 s, 100 tokens
+  run 3 q2: decode 95.3 tok/s, first token 0.11 s, 100 tokens
+  run 3 q3: decode 98.2 tok/s, first token 0.092 s, 100 tokens
+4K prompt: 3 fresh prompts of about 4096 tokens, 24 new tokens
+  run 1: 4075 tokens, prompt 2095.4 tok/s (0 reused), first token 1.97 s
+  run 2: 4075 tokens, prompt 2092.6 tok/s (0 reused), first token 1.961 s
+  run 3: 4075 tokens, prompt 2089.7 tok/s (0 reused), first token 1.986 s
+16K prompt: 3 fresh prompts of about 16384 tokens, 24 new tokens
+  run 1: 16128 tokens, prompt 1986.0 tok/s (0 reused), first token 8.159 s
+  run 2: 16128 tokens, prompt 1984.9 tok/s (0 reused), first token 8.159 s
+  run 3: 16128 tokens, prompt 1982.1 tok/s (0 reused), first token 8.158 s
+agent: a session of 6 turns with four tools, x 3 runs (corpus: repo_docs)
+  run 1 turn 0: prompt 556, reused 0, read 556, first token 0.415 s
+  run 1 turn 1: prompt 5834, reused 555, read 5279, first token 3.226 s
+  run 1 turn 2: prompt 7449, reused 5833, read 1616, first token 1.16 s
+  run 1 turn 3: prompt 10818, reused 7448, read 3370, first token 2.209 s
+  run 1 turn 4: prompt 13113, reused 10817, read 2296, first token 1.609 s
+  run 1 turn 5: prompt 16256, reused 13174, read 3082, first token 2.147 s
+  run 2 turn 0: prompt 556, reused 0, read 556, first token 0.416 s
+  run 2 turn 1: prompt 5834, reused 555, read 5279, first token 3.207 s
+  run 2 turn 2: prompt 7474, reused 5833, read 1641, first token 1.196 s
+  run 2 turn 3: prompt 10849, reused 7530, read 3319, first token 2.193 s
+  run 2 turn 4: prompt 13122, reused 10848, read 2274, first token 1.613 s
+  run 2 turn 5: prompt 16253, reused 13171, read 3082, first token 2.139 s
+  run 3 turn 0: prompt 556, reused 0, read 556, first token 0.422 s
+  run 3 turn 1: prompt 5834, reused 555, read 5279, first token 3.237 s
+  run 3 turn 2: prompt 7475, reused 5833, read 1642, first token 1.197 s
+  run 3 turn 3: prompt 10834, reused 7474, read 3360, first token 2.219 s
+  run 3 turn 4: prompt 13107, reused 10833, read 2274, first token 1.608 s
+  run 3 turn 5: prompt 16232, reused 13150, read 3082, first token 2.145 s
+32K prompt: 3 fresh prompts of about 32768 tokens, 24 new tokens
+  run 1: 32208 tokens, prompt 1832.4 tok/s (0 reused), first token 17.606 s
+  run 2: 32208 tokens, prompt 1832.6 tok/s (0 reused), first token 17.624 s
+  run 3: 32208 tokens, prompt 1829.9 tok/s (0 reused), first token 17.641 s
+
+Results (median, range over the runs):
+  chat decode tok/s                     98.20   (92.60 - 168.40, n=9)
+  chat first token (s)                   0.10   (0.09 - 0.12, n=9)
+  4K prompt tok/s                     2092.60   (2089.70 - 2095.40, n=3)
+  4K first token (s)                     1.97   (1.96 - 1.99, n=3)
+  16K prompt tok/s                    1984.90   (1982.10 - 1986.00, n=3)
+  16K first token (s)                    8.16   (8.16 - 8.16, n=3)
+  32K prompt tok/s                    1832.40   (1829.90 - 1832.60, n=3)
+  32K first token (s)                   17.62   (17.61 - 17.64, n=3)
+  agent cache hit %                     70.76   (70.74 - 70.87, n=3)
+  agent re-read tokens/session         260.00   (196.00 - 260.00, n=3)
+  agent turn first token (s)             2.15   (1.16 - 3.24, n=15)
+  agent decode tok/s                    87.40   (65.90 - 101.60, n=15)
+
+Report: C:\development\ai\llm-stuff\bench\results\inkling-sqv2-20-128k-matrix-2026-11-28\D-dflash2-fp8\bench\2026-11-28-community-rtx-3090-inkling-2-mini-sq-20\README.md
+Share it: open a pull request that adds the folder C:\development\ai\llm-stuff\bench\results\inkling-sqv2-20-128k-matrix-2026-11-28\D-dflash2-fp8\bench\2026-11-28-community-rtx-3090-inkling-2-mini-sq-20 (see docs/COMMUNITY_BENCHMARKS.md), or paste README.md into a GitHub issue. Home folders, user and host names and IP addresses are already replaced; read it once before you share it.
+For results other people can compare with, run the standard benchmark: strata bench run (docs/BENCHMARK_PROTOCOL.md).
