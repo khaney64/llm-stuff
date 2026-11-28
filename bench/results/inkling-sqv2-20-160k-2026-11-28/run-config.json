@@ -1,0 +1,26 @@
+{
+  "exe": "component:strata-inkling",
+  "args": [
+    "--native",
+    "C:\\development\\ai\\Strata-data\\models\\inkling-2-mini\\Inkling-2-Mini-SQv2-20.strata",
+    "--max-context",
+    "163840",
+    "--kv",
+    "fp8",
+    "--vram-experts-gb",
+    "14.66"
+  ],
+  "cwd": "C:\\development\\ai\\Strata\\terminal",
+  "tokenizer": "C:\\development\\ai\\Strata-data\\packs\\inkling-2-mini-sq-20\\tokenizer",
+  "model_name": "inkling-2-mini-sq-20",
+  "arch": "inkling2_loop",
+  "log": "C:\\development\\ai\\llm-stuff\\bench\\results\\inkling-sqv2-20-160k-2026-11-28\\engine.log",
+  "lib_dirs": [],
+  "port": 8090,
+  "drafting": "dflash2",
+  "parallel": 1,
+  "gpu": 0,
+  "gpus_asked": true,
+  "host": "127.0.0.1",
+  "open_browser": false
+}

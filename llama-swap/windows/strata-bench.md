@@ -107,6 +107,46 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-11-28: Inkling-2-Mini setup D at 160K (engine strata-inkling 0.1.70)
+
+Setup D from the next section (SQv2-20, `--kv fp8`, DFlash 2, `--vision off`, `--vram-experts-gb 14.66`) with
+`--max-context 163840` instead of 131072, to see whether coding sessions can go past 128K (Hermes compacts at 75%).
+Started with `strata.py serve` from `inkling.json` with the context changed, port 8090, llama-swap stopped, one run,
+12:09-12:31. Folder: `bench\results\inkling-sqv2-20-160k-2026-11-28\` (`run-config.json`, the engine log, `bench\`,
+`needles.json` and the script).
+
+| Metric | D at 128K | D at 160K |
+| --- | ---: | ---: |
+| conversation memory on the card (tokens) | 49,152 | 46,592 |
+| conversation memory in host RAM | 1,320 MiB | 1,889 MiB |
+| chat decode tok/s | 98.2 | 98.2 |
+| chat decode min-max | 92.6-168.4 | 93.0-174.6 |
+| 4K prompt tok/s | 2093 | 2141 |
+| 16K prompt tok/s | 1985 | 1998 |
+| 32K prompt tok/s | 1832 | 1848 |
+| 32K first token (s) | 17.62 | 17.48 |
+| agent decode tok/s | 87.4 | 89.0 |
+| agent turn first token (s) | 2.15 | 2.15 |
+| agent cache hit % | 70.8 | 70.8 |
+| drafts accepted | 1172 / 1810 | 1174 / 1811 |
+
+Long context, `tools\needle_bench.py --lengths 32k,64k,120k,150k --depths 10,50,90`. Median time of the 3 depths:
+
+| Prompt tokens | Found at 160K | D at 128K | D at 160K |
+| ---: | :---: | ---: | ---: |
+| 34,461 | 3 of 3 | 23.1 s | 23.0 s |
+| 66,580 | 3 of 3 | 51.9 s | 52.2 s |
+| 125,956 | 3 of 3 | 126.4 s | 127.9 s |
+| 157,351 | 3 of 3 | - | 180.4 s |
+
+Result: **160K costs nothing measurable.** Every speed is within this bench's run-to-run spread of the 128K run, and
+the drafter accepted the same share. 2,560 fewer tokens of conversation memory fit on the card; the rest goes to host
+RAM (1.9 GB at 160K). Recall held at 157K. A cold read of a full 157K prompt takes 3 minutes (about 870 tok/s over
+the whole request); later turns of a session reuse what was read.
+
+Kept: `Strata-data\inkling.json` now has `--max-context 163840`, so Hermes compacts at about 120K instead of 96K.
+Not tried: more than 160K.
+
 ### 2026-11-28: Inkling-2-Mini SQv2-20 at 128K: DFlash 2 and fp8 KV (engine strata-inkling 0.1.70)
 
 Strata 0.2.23 brought a new model file (`Inkling-2-Mini-SQv2-20.strata`) and the DFlash 2 drafter

@@ -214,8 +214,8 @@ To see whether the new engine is faster here, run `strata-bench-ab.ps1` and add 
   `--draft off` copied from a launch config) turns the drafter off.
 - **Conversation memory on the card is at an edge.** At 128K the engine keeps the part of the conversation memory
   that fits in the VRAM left after the model, and the rest in host RAM. It moves with tens of MiB of free VRAM. With
-  fp16 it kept 48,128 tokens at 4,046 MiB free and 32,768 at 4,000. `inkling.json` uses `--kv fp8`, which kept
-  47,872-49,152 tokens with the drafter on. Read the `Auto Host KV Offload` line after a start.
+  fp16 it kept 48,128 tokens at 4,046 MiB free and 32,768 at 4,000. `inkling.json` uses `--kv fp8` and 160K context
+  (since 2026-11-28), which kept 46,592 tokens with the drafter on (47,872-49,152 at 128K). Read the `Auto Host KV Offload` line after a start.
 
 ## Going back
 
