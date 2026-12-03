@@ -99,7 +99,8 @@ The `strata components rollback` it mentions switches the engine-feed folders on
 
 Its next line is about the Inkling engine. On 0.2.23 it said `Model engine  The engine for inkling2 is up to date.`
 When the feed has a newer one, it installs it in `$Feed\shapes\inkling2\engine\`, next to the old one, and checks it
-by starting it once with `--version` (no model load). `inkling` uses it from its next start.
+by starting it once with `--version` (no model load). `inkling` uses it from its next start. On 0.2.24 it said
+`Model engine  Engine for inkling2 updated from 0.1.70 to 0.1.72.`
 
 ### 4. Copy it into terminal\engine (old one kept in engine\.previous)
 
@@ -136,7 +137,7 @@ If `Move-Item` fails with "being used by another process", an engine is still ru
   - `gpu_driver_probe unverified` is normal. It is only confirmed when the engine starts.
   - `optional_missing mtp C:\development\ai\Strata-data\mtp\rt` is expected here. That folder does not exist,
     and the server drafts with DFlash2 (`Strata-data\dflash2`) instead.
-- `--plan`: read the `"notes"`. These two are normal for this profile:
+- `--plan`: read the `"notes"` (inside the top-level `"plan"` object). These two are normal for this profile:
   `drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.7)` and
   `drafting: draft vocabulary: draft_vocab.bin (the default)`. Anything else, read before starting.
 
@@ -165,6 +166,10 @@ Remove-Item Env:STRATA_COMPONENTS_DIR
 & $Manage start
 & $Manage status
 ```
+
+`start` can return before llama-swap listens on 8080. A request sent straight after it failed with
+"No connection could be made because the target machine actively refused it" (0.2.24 update); a few seconds later
+it worked.
 
 The model loads on the first request to `qwenflash-st`. Send one (about 50 s including the load). Keep
 `max_tokens` at 200 or more: the model reasons first, and a small budget returns empty content.
@@ -215,7 +220,12 @@ To see whether the new engine is faster here, run `strata-bench-ab.ps1` and add 
 - **Conversation memory on the card is at an edge.** At 128K the engine keeps the part of the conversation memory
   that fits in the VRAM left after the model, and the rest in host RAM. It moves with tens of MiB of free VRAM. With
   fp16 it kept 48,128 tokens at 4,046 MiB free and 32,768 at 4,000. `inkling.json` uses `--kv fp8` and 160K context
-  (since 2026-11-28), which kept 46,592 tokens with the drafter on (47,872-49,152 at 128K). Read the `Auto Host KV Offload` line after a start.
+  (since 2026-11-28), which kept 46,592 tokens with the drafter on (47,872-49,152 at 128K). Read the `Auto Host KV Offload` line after a start. On engine 0.1.72 (0.2.24) it kept
+51,968 tokens (3.48 GiB free VRAM).
+- **`--kv auto` (0.2.24):** Inkling now stores the K/V cache in FP8 by default on NVIDIA. Cards without FP8 hardware
+  (the 3090 here, the 4070 on llmserver) lost 0.9-2.3% decode in the release's measurements, and `--kv fp16` gives
+  0.2.23's answers. `inkling.json` sets `--kv fp8` itself (measured 2026-11-28), so the new default changes nothing
+  here: the log says `[kv] cuda: K/V cache fp8 (--kv given)`. A profile without `--kv` would change behaviour.
 
 ## Going back
 

@@ -107,6 +107,38 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-12-03: 0.2.24 / engine 0.1.72 (from 0.1.70)
+
+Folder: `bench\results\strata-ab-2026-12-03-0.1.72-r1600\`. The standard run: `--vram-reserve-mib 1600`
+(`base-iq3_s-r1600.json`, its args identical to the 11-26 run's), a 15-minute settle, 2 discarded warm-ups (0.1.70),
+13:46-13:57. No slow start: the warm-ups gave 4K 1922 / 1920 tok/s. 0.1.70 (0.2.23) was not benched against 0.1.69
+on its own update, so this compares across two releases of the engine, both run by the 0.2.24 server.
+
+| Metric (fwd / rev) | 0.1.70 | 0.1.72 |
+| --- | ---: | ---: |
+| 4K prompt tok/s | 1938 / 1967 | 1969 / 1975 |
+| 4K first token (s) | 2.11 / 2.07 | 2.07 / 2.06 |
+| 16K prompt tok/s | 2736 / 2740 | 2732 / 2715 |
+| 16K first token (s) | 5.90 / 5.89 | 5.91 / 5.96 |
+| chat decode tok/s | 90.7 / 85.5 | 89.7 / 93.8 |
+| chat first token (s) | 0.39 / 0.39 | 0.38 / 0.38 |
+| agent decode tok/s | 103.3 / 97.9 | 107.1 / 99.0 |
+| agent turn first token (s) | 1.88 / 1.86 | 1.84 / 1.90 |
+
+Result: **no measurable change.** The only difference in both orders is 4K prompt, +1.6% fwd and +0.4% rev. The
+fwd 0.1.70 run came first after the warm-ups, which read 1920, so it was probably still rising. 0.1.70's own rev run
+(1967) matched 0.1.72. Decode differences are inside this bench's ±20% decode spread. The release's one Qwen row
+(RTX A6000, 50.0 -> 52.1 tok/s) did not show here. Both engines turn on the same 17 sm_86 switches, with
+7,498-7,533 expert cache slots and a 5,120-5,888 MiB conversation cache. No WDDM or low-VRAM warnings.
+
+The 0.2.24 FP8 K/V default (`--kv auto`) is Inkling only. This config, like `qwenflash-st.json`, sets `--kv int8`.
+
+The pagefile is now 230 GB (it was 32 GB on 11-24) and its peak use since boot was 202 GB. The OS reports 320 GiB of
+commit, so free commit in `summary.md` reads 254-257 GiB instead of the 0.1-1.6 GiB of earlier runs. What grew it is
+not known; the bench ran with 68-70 GiB of RAM free and the numbers match 11-26, so it did not affect this run.
+
+Kept: 0.1.72 with its defaults. Nothing was changed in the profile. llama-swap was started again by the script.
+
 ### 2026-11-28: Inkling-2-Mini setup D at 160K (engine strata-inkling 0.1.70)
 
 Setup D from the next section (SQv2-20, `--kv fp8`, DFlash 2, `--vision off`, `--vram-experts-gb 14.66`) with
