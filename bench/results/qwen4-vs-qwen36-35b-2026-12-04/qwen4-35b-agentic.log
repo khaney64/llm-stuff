@@ -1,0 +1,36 @@
+C:\Python312\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (7.4.3)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+
+============================================================
+Model: qwen4-35b
+Task:  agentic-chat (chat mode)
+Mode:  gpu
+Context Management: managed
+Temperature: 0.2
+============================================================
+  Loading prompt...
+  System message: 934 chars
+  User message: 754 chars
+  Context size: 65536 tokens (override)
+  Max output tokens: 8192 (override)
+  CPU threads: Ollama default (physical cores)
+  Running multi-turn chat benchmark...
+  Turn 0: 3 tool call(s) in 1.7s [prompt: 1482/65536 tokens (2.3%), eval: 118 tokens]
+  Turn 1: 2 tool call(s) in 1.8s [prompt: 2001/65536 tokens (3.1%), eval: 177 tokens]
+  Turn 2: 6 tool call(s) in 6.2s [prompt: 2292/65536 tokens (3.5%), eval: 667 tokens]
+  Turn 3: 3 tool call(s) in 3.1s [prompt: 3797/65536 tokens (5.8%), eval: 313 tokens]
+  Turn 4: 3 tool call(s) in 3.6s [prompt: 4200/65536 tokens (6.4%), eval: 379 tokens]
+  Turn 5: final response (1615 chars) in 5.2s [prompt: 4621/65536 tokens (7.1%)]
+  Chat completed in 21.6s (6 turns)
+  Result: success -- Made 17 tool calls using 6 tools, completed with final response
+  Total turns: 6
+  Tool calls: 17 (17 successful)
+  Tool coverage: 75% (6/8)
+  Tools used: calculate_portfolio_value, calculate_volatility_score, check_risk_threshold, get_portfolio_holdings, get_stock_prices, log_operation
+  Completed: True
+  Total tokens: 18393 prompt + 2210 generated
+  Generation speed: 110.26 tok/s
+  Peak VRAM: 22751.0 MB
+  Peak CPU: 34.2%
+  Saved chat results to C:\development\ai\ollama-model-tests\models\qwen4-35b\results\agentic-chat\gpu\ctx-65536
+  Unloading model...
