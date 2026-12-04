@@ -1,7 +1,26 @@
 # Model Test Comparison Report: Qwen4-35B-A3B vs Qwen3.6-35B-A3B on llama.cpp, 2026-12-04
 
 Qwen4-35B-A3B (`qwen4exp` architecture, Unsloth GGUFs) against the Qwen3.6-35B-A3B it would replace, on the same
-RTX 3090 and the same llama.cpp build. Qwen4 was tested in three placements to find one that fits the card.
+RTX 3090 and the same llama.cpp build. Qwen4 was tested in three placements to find one that fits the card, then
+both models were tested with MTP speculative decoding.
+
+## TL;DR
+
+- **Use Qwen4 UD-IQ4_XS on one 3090.** It is the only Qwen4 quant tested that fits on the card at 85K context. Q4_K_M
+  leaves five to eight expert layers on the CPU and decodes 14–29% slower. `qwen4-35b` now points at IQ4_XS.
+- **Qwen4 decodes 16–22% slower than Qwen3.6**, with both entirely on the GPU. MTP doesn't change this: with MTP on,
+  Qwen4 is still 10–23% behind.
+- **Qwen4 is much better at reasoning.** It solved the reasoning prompt in about 1,000 tokens and 8–9 s. Qwen3.6 used
+  the full 6,000-token limit (40 s) and never answered, with or without MTP. That is one prompt, so a strong hint, not
+  a measurement.
+- **Long prompts favour Qwen4.** At 60K tokens it prefills 21% faster than Qwen3.6.
+- **Agentic tool calling with thinking off:** both scored A (10.0). Qwen3.6 was faster, 16 s against 22 s.
+- **MTP is a mixed result on this card.** It speeds up code, JSON, tool calls and long-context decode by 6–22%, but
+  slows prose. It also cuts prefill by 24–47%, because the MTP layer's extra VRAM pushes some experts onto the CPU.
+  Qwen4 MTP started and ran despite the open llama.cpp bugs. Its output is not token-identical to the non-MTP run,
+  but every answer, needle and tool call was still correct.
+- **Recommendation:** with thinking off and short prompts, keep Qwen3.6. Use Qwen4 IQ4_XS for reasoning-heavy or
+  long-context work. Don't adopt MTP for either model at 85K until it fits without offloading experts.
 
 ## 0. Test environment
 
@@ -15,7 +34,8 @@ RTX 3090 and the same llama.cpp build. Qwen4 was tested in three placements to f
 | VRAM in use | 23.8 GB | 23.9 GB | 23.9 GB | 22.5 GB |
 
 Common settings: llama.cpp **b12991** (pre-built, CUDA 12.4) for every run, `--parallel 1`, q8_0 K/V cache,
-flash attention, batch and ubatch 2048, no speculative decoding. Qwen4 has no `-ngl`, so `-fit` places the experts.
+flash attention, batch and ubatch 2048. No speculative decoding except in §5. Qwen4 has no `-ngl`, so `-fit` places
+the experts.
 
 **The Qwen4 GGUF:** each quant is two files. The second holds one tensor, `per_layer_token_embd.weight`, the
 10.7 GiB n-gram ("Engram") table. It is a row lookup, so it sits in system RAM at no real cost. It is byte-identical
@@ -104,22 +124,70 @@ Qwen4 is the IQ4_XS build (the new `qwen4-35b` profile).
 - With thinking off, Qwen3.6's faster decode wins on time. The concise-thinking advantage from §3 only applies with
   thinking on, which this run did not test.
 
-## 5. Takeaways
+## 5. MTP speculative decoding
+
+Both models have a built-in MTP head that drafts tokens for the main model to verify (`--spec-type draft-mtp
+--spec-draft-n-max 2`, one slot, as Unsloth's README recommends).
+- **Qwen4:** same IQ4_XS file as above, profile `qwen4-35b-mtp`.
+- **Qwen3.6:** the plain Unsloth GGUFs have **no** MTP layer (40 blocks, no `nextn` tensors), including the file named
+  `-non-mtp`. So this run used `unsloth/Qwen3.6-35B-A3B-MTP-GGUF` UD-Q4_K_M (21.1 GiB), profile `qwen36-35b-mtp`.
+  Apart from the MTP layer, it gives the same output as the plain file (identical text on 4 of 10 prompts, including
+  the 6,000-token thinking run), so the main weights appear to be the same.
+
+**Placement caveat:** both non-MTP runs kept every weight on the GPU. Both MTP runs logged `tensor overrides to CPU
+are used`, so the MTP layer's extra VRAM made `-fit` move some experts onto the CPU. VRAM in use was 23.7 GB for
+Qwen3.6 and 23.8 GB for Qwen4. The number of layers moved wasn't measured, because the card was in use afterwards.
+This costs prefill, and holds back some of MTP's decode gain.
+
+**Decode, tok/s (draft acceptance in brackets):**
+
+| Prompt | Qwen3.6 | Qwen3.6 MTP | Qwen4 IQ4_XS | Qwen4 IQ4_XS MTP | Qwen4 vs 3.6, both MTP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| prose | 140.2 | 121.5 (53%) | 113.7 | 94.5 (38%) | −22% |
+| code: new module + tests | 135.7 | **154.8** (94%) | 113.5 | **131.8** (74%) | −15% |
+| code: C# refactor | 141.2 | **158.8** (91%) | 115.9 | **127.8** (73%) | −20% |
+| JSON extraction | 143.7 | **152.7** (100%) | 112.0 | **123.6** (79%) | −19% |
+| summary | 142.0 | 131.3 (68%) | 111.1 | **117.8** (68%) | −10% |
+| single tool call | 181.9 | **213.8** (100%) | 141.4 | **164.4** (65%) | −23% |
+| thinking (train problem) | 142.7 | **153.4** (87%) | 112.7 | **128.7** (72%) | −16% |
+| decode after 60K prompt | 90.6 | **106.4** (77%) | 74.6 | **90.7** (56%) | −15% |
+
+**Prefill, 60K prompt:** Qwen3.6 3,343 → 2,556 tok/s with MTP, first token 18.3 → 24.0 s. Qwen4 4,060 → 2,435 tok/s,
+first token 15.1 → 25.2 s. 8K and 32K lose a similar share: 25% for Qwen3.6, 43–47% for Qwen4.
+
+- **MTP helps predictable output and hurts prose.** Code, JSON and tool calls gain 6–18%, long-context decode gains
+  17–22%, and Qwen4's thinking gains 14%. Prose loses 13–17%, where acceptance falls to 38–53%.
+- **Qwen3.6's MTP head is more accurate:** 91–100% acceptance on code, JSON and tool calls, against Qwen4's 65–79%.
+  So MTP doesn't close the gap between them. Qwen4 is still 10–23% slower.
+- **Qwen4 MTP works on b12991 with one slot.** It loaded, ran all ten prompts, and its server stayed up. The open
+  startup abort (#30860) did not occur in this configuration, and one slot avoids the #33673 crash.
+- **Correctness:** with MTP on, output was not token-identical to the non-MTP run for either model. It matched on JSON
+  extraction and the tool call for both, then drifted within the first 6–350 characters on the other prompts. Qwen3.6
+  drifts the same way, so this looks like llama.cpp's batched draft verification changing floating-point rounding,
+  not a Qwen4-specific fault. But this test can't rule out a small MTP bug. The final results all held: every needle
+  found, the same tool call, Qwen4's thinking answer still correct (10:57, 155.6 km), and Qwen3.6 still unanswered at
+  6,000 tokens.
+
+## 6. Takeaways
 
 1. **Use UD-IQ4_XS for Qwen4 on a single 3090.** It is the only quant tested that keeps every expert on the GPU at
    85K, with 1.3 GB of VRAM to spare. `qwen4-35b` now points at it. Q4_K_M stays available as `qwen4-35b-q4km` in
    `server.ps1` (no llama-swap entry).
 2. **Thinking off, Qwen3.6 is still faster.** Decode is ~20% faster, and on the agentic task it finished in 16 s
    against 22 s, with the same grade.
-3. **Thinking on, Qwen4 looks better.** On the one reasoning prompt it was right in 9 s; Qwen3.6 ran 42 s and never
-   answered. If that holds on more tasks, Qwen4 finishes reasoning work faster despite the slower decode.
+3. **Thinking on, Qwen4 looks better.** On the one reasoning prompt it was right in 8–9 s with or without MTP.
+   Qwen3.6 ran ~40 s and never answered. If that holds on more tasks, Qwen4 finishes reasoning work faster despite the
+   slower decode.
 4. **Long prompts favour Qwen4.** At 60K tokens, IQ4_XS prefills 21% faster than Qwen3.6, and its first token
    comes 18% sooner.
-5. **Not tested yet:**
+5. **MTP isn't worth it at 85K yet, for either model.** The decode gain on code and tool calls is real (6–18%), but
+   the MTP layer pushes experts onto the CPU, which costs 24–47% of prefill, and prose gets slower. A profile that fits
+   MTP without offloading (smaller context or ubatch) might change that. The `qwen36-35b-mtp` and `qwen4-35b-mtp`
+   profiles stay in `server.ps1` with no llama-swap entries.
+6. **Not tested yet:**
    - The agentic task with thinking on.
    - `long_session.py`.
-   - MTP speculative decoding. The GGUF has an MTP layer, but llama.cpp issue #33673 (open) reports a CUDA crash on
-     this model with draft depth ≥ 2 and more than one slot. `--parallel 1` avoids that combination.
+   - MTP with a smaller context or ubatch, so that nothing is offloaded.
    - Anything at 131K on IQ4_XS.
 
 ## Appendix: harness and data
@@ -129,6 +197,8 @@ Qwen4 is the IQ4_XS build (the new `qwen4-35b` profile).
   - `qwen4-35b-oa.json` is Qwen4 Q4_K_M at 131K, the first run, before the profile changed.
   - `qwen4-35b-85k-oa.json` is Qwen4 Q4_K_M at 85K.
   - `qwen4-35b-iq4xs-85k-oa.json` is Qwen4 IQ4_XS at 85K.
+  - `qwen36-35b-mtp-oa.json` and `qwen4-35b-mtp-oa.json` are the MTP runs. Their `server_timings` include
+    `draft_n` and `draft_n_accepted`.
   - `*-fit.txt` is the `llama-fit-params` placement output.
   - `*-agentic.log` holds the agentic runs.
 - **Agentic results:** `ollama-model-tests/models/{qwen36-35b,qwen4-35b}/results/agentic-chat/gpu/ctx-65536`. The
@@ -137,13 +207,17 @@ Qwen4 is the IQ4_XS build (the new `qwen4-35b` profile).
   - `oa_bench.py <base> <model> <label> <out.json>`
   - `agentic_chat_oa.py <base> <model> --ctx 65536`
 - **Config changes made for this test:**
-  - `llama.cpp/pre-built/server.ps1`: added `qwen4-35b` (IQ4_XS, 85K) and `qwen4-35b-q4km` (Q4_K_M, 85K).
+  - `llama.cpp/pre-built/server.ps1`: added `qwen4-35b` (IQ4_XS, 85K), `qwen4-35b-q4km` (Q4_K_M, 85K),
+    `qwen4-35b-mtp` and `qwen36-35b-mtp` (both 85K, `Mtp = $true`).
   - `llama-swap/configs/devbox.yaml`: added a `qwen4-35b` entry, and moved every llama.cpp entry from b12359 to
     b12991.
   - `proxy-models.json`: added the Qwen4 names to the `qwen-reasoning` profile. Before this, the proxy used the
     fallback policy for `qwen4-35b`, which forced thinking off and capped `max_tokens` at 8K.
-  - **Model files:** `D:\models\Qwen4-35B-A3B`, reached through a junction at `llama.cpp\models\Qwen4-35B-A3B`
-    (C: is nearly full). `server.ps1` resolves paths relative to itself, so an absolute `D:\` path does not work.
+  - `llama-swap/configs/devbox.yaml`: removed the `qwen36-35b-mtp` entry. It pointed at a `server.ps1` profile that
+    didn't exist then, so it could never start. The new profile has no llama-swap entry.
+  - **Model files:** `D:\models\Qwen4-35B-A3B` and `D:\models\Qwen3.6-35B-A3B-MTP`, each reached through a junction
+    under `llama.cpp\models` (C: is nearly full). `server.ps1` resolves paths relative to itself, so an absolute
+    `D:\` path does not work.
 - **Qwen3.6 moved builds too.** All the Qwen3.6 numbers here are on b12991, not the b12359 it used to run on. That
   build includes in-place recurrent-state reads (#30139), which should make it slightly faster than before. No
   b12359 baseline was taken.
