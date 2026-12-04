@@ -48,7 +48,7 @@ Existing stack this needs to integrate with:
   - `ubuntu-setup.md` — precedent for a per-platform setup doc; a
     `macos-setup.md` following the same structure would be a reasonable
     place to capture what this checklist discovers
-  - `kv-cache-tracking.md`, `model-test-report-2026-04-11.md`,
+  - `kv-cache-tracking.md`, `reports/model-test-report-2026-04-11.md`,
     `proxy-token-usage-incident-2026-05-02.md` — worth a quick skim for
     prior art before re-deriving anything already documented
 

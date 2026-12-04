@@ -158,4 +158,4 @@ Cache hit rate gauge and time series, cached vs computed token comparison, cache
 | `power-nvidia-smi.js` | Default GPU power provider (nvidia-smi) |
 | `proxy.ps1` | PowerShell launcher for the proxy on Windows |
 | `proxy.sh` | Shell launcher for the proxy on Ubuntu/Linux (see `ubuntu-setup.md`) |
-| `model-test-report-*.md` | Model test comparison reports benchmarking local models against the test suite |
+| `reports/model-test-report-*.md` | Model test comparison reports benchmarking local models against the test suite |
