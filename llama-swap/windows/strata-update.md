@@ -57,7 +57,8 @@ Get-Content "$Eng\BUILD.json"             # "version" = what runs now ($Old)
 
 The check reads the feed and changes nothing. Look for
 `Engine   update available: 0.1.64 -> 0.1.65` and `selected for this PC: 0.1.65 windows-x86_64-cuda-cuda13`.
-The check does not mention the Inkling engine; only the real update in step 3 reports it.
+Up to 0.2.24 the check did not mention the Inkling engine. On 0.2.27 it lists it too:
+`Engine for inkling2   update available: 0.1.72 -> 0.1.73 (446 MB)`.
 
 Before going on, read the release notes (`gh release view -R Niko1221/Strata`) for removed or renamed flags,
 moved paths and new defaults. If the checkout was older than 0.2.16, `strata.py` and `data\` moved under
@@ -100,7 +101,8 @@ The `strata components rollback` it mentions switches the engine-feed folders on
 Its next line is about the Inkling engine. On 0.2.23 it said `Model engine  The engine for inkling2 is up to date.`
 When the feed has a newer one, it installs it in `$Feed\shapes\inkling2\engine\`, next to the old one, and checks it
 by starting it once with `--version` (no model load). `inkling` uses it from its next start. On 0.2.24 it said
-`Model engine  Engine for inkling2 updated from 0.1.70 to 0.1.72.`
+`Model engine  Engine for inkling2 updated from 0.1.70 to 0.1.72.` On 0.2.27 it test-started the Inkling engine as
+well (`Test-starting the engine for inkling2 0.1.73`) and said `Engine for inkling2 updated from 0.1.72 to 0.1.73.`
 
 ### 4. Copy it into terminal\engine (old one kept in engine\.previous)
 
@@ -220,8 +222,12 @@ To see whether the new engine is faster here, run `strata-bench-ab.ps1` and add 
 - **Conversation memory on the card is at an edge.** At 128K the engine keeps the part of the conversation memory
   that fits in the VRAM left after the model, and the rest in host RAM. It moves with tens of MiB of free VRAM. With
   fp16 it kept 48,128 tokens at 4,046 MiB free and 32,768 at 4,000. `inkling.json` uses `--kv fp8` and 160K context
-  (since 2026-11-28), which kept 46,592 tokens with the drafter on (47,872-49,152 at 128K). Read the `Auto Host KV Offload` line after a start. On engine 0.1.72 (0.2.24) it kept
-51,968 tokens (3.48 GiB free VRAM).
+  (since 2026-11-28), which kept 46,592 tokens with the drafter on (47,872-49,152 at 128K). Read the `Auto Host KV Offload` line after a start. On engines 0.1.72 (0.2.24) and
+  0.1.73 (0.2.27) it kept 51,968 tokens (3.48 GiB free VRAM).
+- **Conversation cache on disk (0.2.25):** the server now starts Inkling with
+  `--conversation-cache-dir %LOCALAPPDATA%\Strata\conversations\<model file> --conversation-cache-gb 8` (on by default
+  on NVIDIA). A conversation that no longer fits in memory is kept there, so its next turn is not read again. It is
+  not in `inkling.json`; the log shows `[ink-serve] conversation cache on: ...`. Up to 8 GB of disk on C:.
 - **`--kv auto` (0.2.24):** Inkling now stores the K/V cache in FP8 by default on NVIDIA. Cards without FP8 hardware
   (the 3090 here, the 4070 on llmserver) lost 0.9-2.3% decode in the release's measurements, and `--kv fp16` gives
   0.2.23's answers. `inkling.json` sets `--kv fp8` itself (measured 2026-11-28), so the new default changes nothing

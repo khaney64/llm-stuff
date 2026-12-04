@@ -107,6 +107,36 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-12-04: 0.2.27 / engine 0.1.73 (from 0.1.72)
+
+Folder: `bench\results\strata-ab-2026-12-04-0.1.73-r1600\`. The standard run: `--vram-reserve-mib 1600`
+(`base-iq3_s-r1600.json`, its args identical to the 12-03 run's), a 15-minute settle, 2 discarded warm-ups (0.1.72),
+15:46-15:57. Both engines run by the 0.2.27 server. The warm-ups gave 4K 1835 / 1842 tok/s, above the 1800 slow-state
+mark but below 12-03's 1920.
+
+| Metric (fwd / rev) | 0.1.72 | 0.1.73 |
+| --- | ---: | ---: |
+| 4K prompt tok/s | 1833 / 1898 | 1870 / 1892 |
+| 4K first token (s) | 2.23 / 2.14 | 2.18 / 2.16 |
+| 16K prompt tok/s | 2747 / 2725 | 2742 / 2745 |
+| 16K first token (s) | 5.89 / 5.95 | 5.89 / 5.88 |
+| chat decode tok/s | 92.3 / 88.4 | 93.2 / 88.3 |
+| chat first token (s) | 0.36 / 0.37 | 0.39 / 0.37 |
+| agent decode tok/s | 96.9 / 103.0 | 95.8 / 107.4 |
+| agent turn first token (s) | 1.92 / 1.94 | 1.93 / 1.95 |
+
+Result: **no measurable change.** No difference holds in both orders. 4K prompt rose through the whole series,
+whatever the engine (1835 → 1842 → 1833 → 1870 → 1892 → 1898), so fwd 0.1.73's +2.0% is the run's position, and in
+reverse the two engines are within 0.3%. 4K prompt read 2-6% below 12-03 for both engines; 16K matches 12-03. Decode
+differences are inside the ±20% decode spread. Both engines turn on the same 17 sm_86 switches, with 7,471-7,489
+expert cache slots and a 5,632-6,144 MiB conversation cache. No WDDM or low-VRAM warnings. The release notes give no
+Qwen speed change for 0.1.73 (its changes are Ling, Inkling and Intel).
+
+Not benched: Inkling 0.1.72 vs 0.1.73. After the update it kept the same 51,968 tokens of K/V in VRAM, and 0.2.25 adds a
+conversation cache on disk (`--conversation-cache-gb 8`, see `strata-update.md`).
+
+Kept: 0.1.73 with its defaults. Nothing was changed in the profile. llama-swap was started again by the script.
+
 ### 2026-12-03: 0.2.24 / engine 0.1.72 (from 0.1.70)
 
 Folder: `bench\results\strata-ab-2026-12-03-0.1.72-r1600\`. The standard run: `--vram-reserve-mib 1600`
