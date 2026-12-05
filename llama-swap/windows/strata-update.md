@@ -233,6 +233,38 @@ To see whether the new engine is faster here, run `strata-bench-ab.ps1` and add 
   0.2.23's answers. `inkling.json` sets `--kv fp8` itself (measured 2026-11-28), so the new default changes nothing
   here: the log says `[kv] cuda: K/V cache fp8 (--kv given)`. A profile without `--kv` would change behaviour.
 
+## Qwen4 (qwen4-35b-st)
+
+Set up 2026-12-04 on 0.2.27. llama-swap's `qwen4-35b-st` runs Strata on the **same** Unsloth UD-IQ4_XS files as the
+llama.cpp entry `qwen4-35b` (`D:\models\Qwen4-35B-A3B\UD-IQ4_XS`). Strata's catalog lists them with their exact sizes
+and SHA-256, so nothing was downloaded but the engine.
+
+- **How it was made:** with llama-swap stopped (it needs the card),
+  `$env:STRATA_COMPONENTS_DIR = $Feed`, then
+  `strata.py launch --family qwen4-35b-a3b --model ud-iq4_xs --model-path D:\models\Qwen4-35B-A3B\UD-IQ4_XS --context 128k --vision off --parallel 1 --access local --port 8090 --tune skip --yes --no-tui`.
+  Its run config (`%LOCALAPPDATA%\Strata\launch\ud-iq4_xs-128k.json`) was copied to
+  `Strata-data\qwen4-35b-st.json` with the port, log and `allowed_hosts` of `inkling.json`, then `strata launch --stop`.
+- **Files it added** (one time): `trunk40-UD-IQ4_XS.gguf` (18.55 GB, the 40-block view the engine reads),
+  `mtp-rt\` (0.86 GB, the MTP drafter built from Qwen's pinned weights) and `expert-profile-40x256.bin`, all next to
+  the shards; the pack in `D:\packs\qwen4-35b-a3b-ud-iq4_xs` (0.76 GB). llama.cpp still reads the shards themselves.
+- **Engine:** `"exe": "component:strata-q4-lite"`, in `$Feed\shapes\q4_lite\engine\<ver>\` (0.1.74). The process is
+  named `strata.exe` (the GGUF builds run the q4_lite `strata`, not `strata-q4-lite.exe`): check its path, not its
+  name. The llama-swap entry sets `STRATA_COMPONENTS_DIR` like `inkling`, so step 3 should update it too (not seen yet).
+- **What it runs with:** 128K, `--kv int8`, `--kv-resident 32768` (the rest of the K/V streams from 1.29 GiB of pinned
+  RAM), MTP drafting (`qwen4_mtp_mode auto`, spec 3), effort high, `--vram-reserve-mib 512` (Strata's choice; the
+  engine still had 1,488-1,534 MiB free after the load). Expert cache 10,240 slots, 16.25 GiB. First request through
+  llama-swap, load included: 53 s.
+- **Checks after an update:**
+
+  ```powershell
+  $env:STRATA_COMPONENTS_DIR = $Feed
+  & $Py "$T\strata.py" serve --profile C:\development\ai\Strata-data\qwen4-35b-st.json --plan   # "notes" empty
+  Remove-Item Env:STRATA_COMPONENTS_DIR
+  ```
+
+  Then one request to `qwen4-35b-st`, and in `Strata-data\qwen4-35b-st.engine.log` a `strata mtp: draft layer loaded`
+  line. Then a request to `qwenflash-st` again.
+
 ## Going back
 
 ```powershell
