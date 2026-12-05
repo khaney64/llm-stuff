@@ -1,0 +1,30 @@
+loading the model (the first start takes a minute or two) ...
+[strata] conversation cache: 17408 MiB of this PC's 96 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 20 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] experts loaded: 16.25 GiB at 3.20 GiB/s (21 s so far)
+[strata] filling the GPU's expert cache (10240 experts, 16.25 GiB of VRAM) ...
+[strata] thinking level: high (reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)
+[strata] also answers to the host names devbox.tail6c0401.ts.net, devbox (allowed_hosts)
+ready: http://127.0.0.1:8082/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens)
+       open http://127.0.0.1:8082/ in a browser to chat; close this window to stop the model
+[strata] thinking limited to 6144 of max_tokens 8192 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 126 tokens in 1 s (271.1 tok/s) (stop, cancel=False)
+[strata] thinking limited to 6144 of max_tokens 8192 so the answer has room ("answer_room": false in the config turns this off)
+[strata] done: 176 tokens in 1 s (247.7 tok/s) (stop, cancel=False)
+[strata] thinking limited to 6144 of max_tokens 8192 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: calculate_portfolio_value: 228 of max 8192 tokens, 265.1 tok/s, 1 s
+[strata] writing a tool call: calculate_portfolio_value: 535 of max 8192 tokens, 286.6 tok/s, 2 s
+[strata] done: 700 tokens in 3 s (284.4 tok/s) (stop, cancel=False)
+[strata] thinking limited to 6144 of max_tokens 8192 so the answer has room ("answer_room": false in the config turns this off)
+[strata] tool call complete: 111 of max 8192 tokens, 252.6 tok/s, 1 s
+[strata] done: 308 tokens in 2 s (293.2 tok/s) (stop, cancel=False)
+[strata] thinking limited to 6144 of max_tokens 8192 so the answer has room ("answer_room": false in the config turns this off)
+[strata] writing a tool call: log_operation: 227 of max 8192 tokens, 256.7 tok/s, 1 s
+[strata] done: 460 tokens in 2 s (281.6 tok/s) (stop, cancel=False)
+[strata] thinking limited to 6144 of max_tokens 8192 so the answer has room ("answer_room": false in the config turns this off)
+[strata] answering: 178 of max 8192 tokens, 236.3 tok/s, 1 s
+[strata] answering: 418 of max 8192 tokens, 237.8 tok/s, 2 s
+[strata] done: 579 tokens in 3 s (234.8 tok/s) (stop, cancel=False)

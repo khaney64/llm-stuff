@@ -1,0 +1,11 @@
+[qwen4-35b-st] content/prose: prompt=47 gen=521 ttft=0.137s prefill=342.5 tok/s decode=193.9 tok/s total=2.819s
+[qwen4-35b-st] content/code-new: prompt=68 gen=2000 ttft=0.186s prefill=364.8 tok/s decode=262.5 tok/s total=7.802s
+[qwen4-35b-st] content/code-refactor: prompt=264 gen=538 ttft=0.228s prefill=1160.0 tok/s decode=256.9 tok/s total=2.319s
+[qwen4-35b-st] content/json-extract: prompt=3651 gen=470 ttft=1.052s prefill=3471.3 tok/s decode=278.5 tok/s total=2.737s
+[qwen4-35b-st] content/summary: prompt=3637 gen=604 ttft=1.058s prefill=3436.2 tok/s decode=234.6 tok/s total=3.63s
+[qwen4-35b-st] content/tool-call: prompt=195 gen=40 ttft=0.241s prefill=808.8 tok/s decode=364.9 tok/s total=0.352s
+[qwen4-35b-st] prefill/8k: prompt=7798 gen=40 ttft=2.147s prefill=3632.0 tok/s decode=228.2 tok/s total=2.329s
+[qwen4-35b-st] prefill/32k: prompt=30400 gen=53 ttft=8.053s prefill=3775.1 tok/s decode=203.9 tok/s total=8.309s
+[qwen4-35b-st] prefill/60k: prompt=61308 gen=40 ttft=16.712s prefill=3668.4 tok/s decode=207.2 tok/s total=16.901s
+[qwen4-35b-st] thinking/train-meet: prompt=100 gen=998 ttft=0.512s prefill=195.4 tok/s decode=250.7 tok/s total=4.49s
+saved C:\development\ai\llm-stuff\bench\results\qwen4-strata-vs-llamacpp-2026-12-04\qwen4-35b-st-oa.json

@@ -1,0 +1,78 @@
+loading the model (the first start takes a minute or two) ...
+[strata] conversation cache: 17408 MiB of this PC's 96 GiB of RAM (the engine alone stops at 8192 MiB); the engine still keeps its RAM floor free. `--conversation-cache-mib N` in the run config's args sets it, 0 turns it off
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 20 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] experts loaded: 16.25 GiB at 3.21 GiB/s (21 s so far)
+[strata] filling the GPU's expert cache (10240 experts, 16.25 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] thinking level: high (reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)
+[strata] also answers to the host names devbox.tail6c0401.ts.net, devbox (allowed_hosts)
+ready: http://127.0.0.1:8082/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 131072 tokens)
+       open http://127.0.0.1:8082/ in a browser to chat; close this window to stop the model
+[strata] done: 8 tokens in 0 s (173.2 tok/s) (length, cancel=False)
+[strata] answering: 164 of max 900 tokens, 186.2 tok/s, 1 s
+[strata] answering: 364 of max 900 tokens, 193.1 tok/s, 2 s
+[strata] done: 521 tokens in 3 s (193.9 tok/s) (stop, cancel=False)
+[strata] answering: 209 of max 2000 tokens, 249.7 tok/s, 1 s
+[strata] answering: 467 of max 2000 tokens, 254.2 tok/s, 2 s
+[strata] answering: 727 of max 2000 tokens, 256.0 tok/s, 3 s
+[strata] answering: 999 of max 2000 tokens, 260.2 tok/s, 4 s
+[strata] answering: 1262 of max 2000 tokens, 260.6 tok/s, 5 s
+[strata] answering: 1542 of max 2000 tokens, 263.9 tok/s, 6 s
+[strata] answering: 1791 of max 2000 tokens, 261.4 tok/s, 7 s
+[strata] done: 2000 tokens in 8 s (262.4 tok/s) (length, cancel=False)
+[strata] answering: 209 of max 1200 tokens, 264.9 tok/s, 1 s
+[strata] answering: 462 of max 1200 tokens, 257.0 tok/s, 2 s
+[strata] done: 538 tokens in 2 s (256.7 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 3,650 of 3,651 tokens, 1 s so far
+[strata] answering: 272 of max 1200 tokens, 272.2 tok/s, 2 s
+[strata] done: 470 tokens in 3 s (278.2 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 3,636 of 3,637 tokens, 1 s so far
+[strata] answering: 234 of max 700 tokens, 234.6 tok/s, 2 s
+[strata] answering: 466 of max 700 tokens, 233.1 tok/s, 3 s
+[strata] done: 604 tokens in 4 s (234.4 tok/s) (stop, cancel=False)
+[strata] done: 40 tokens in 0 s (287.6 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 3,897 of 7,798 tokens, 1 s so far
+[strata] reading the prompt: 7,797 of 7,798 tokens, 2 s so far
+[strata] done: 40 tokens in 2 s (214.4 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 7,600 of 30,400 tokens, 2 s so far
+[strata] reading the prompt: 15,200 of 30,400 tokens, 4 s so far
+[strata] reading the prompt: 22,800 of 30,400 tokens, 6 s so far
+[strata] reading the prompt: 30,395 of 30,400 tokens, 8 s so far
+[strata] done: 53 tokens in 8 s (202.8 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 4,087 of 61,308 tokens, 1 s so far
+[strata] reading the prompt: 8,174 of 61,308 tokens, 2 s so far
+[strata] reading the prompt: 12,261 of 61,308 tokens, 3 s so far
+[strata] reading the prompt: 16,348 of 61,308 tokens, 4 s so far
+[strata] reading the prompt: 20,435 of 61,308 tokens, 5 s so far
+[strata] reading the prompt: 24,522 of 61,308 tokens, 6 s so far
+[strata] reading the prompt: 28,609 of 61,308 tokens, 8 s so far
+[strata] reading the prompt: 32,696 of 61,308 tokens, 9 s so far
+[strata] reading the prompt: 36,783 of 61,308 tokens, 10 s so far
+[strata] reading the prompt: 40,870 of 61,308 tokens, 11 s so far
+[strata] reading the prompt: 44,957 of 61,308 tokens, 12 s so far
+[strata] reading the prompt: 49,044 of 61,308 tokens, 13 s so far
+[strata] reading the prompt: 53,131 of 61,308 tokens, 14 s so far
+[strata] reading the prompt: 57,218 of 61,308 tokens, 15 s so far
+[strata] reading the prompt: 61,303 of 61,308 tokens, 17 s so far
+[strata] done: 40 tokens in 17 s (205.8 tok/s) (stop, cancel=False)
+[strata] thinking limited to 4500 of max_tokens 6000 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 135 of budget 4500 (max 6000) tokens, 271.0 tok/s, 1 s
+[strata] thinking: 391 of budget 4500 (max 6000) tokens, 260.9 tok/s, 2 s
+[strata] answering: 631 of max 6000 tokens, 252.2 tok/s, 3 s
+[strata] answering: 879 of max 6000 tokens, 250.5 tok/s, 4 s
+[strata] done: 998 tokens in 4 s (250.6 tok/s) (stop, cancel=False)
+[strata] done: 119 tokens in 1 s (285.1 tok/s) (stop, cancel=False)
+[strata] writing a tool call: log_operation: 221 of max 8192 tokens, 278.8 tok/s, 1 s
+[strata] done: 348 tokens in 1 s (291.3 tok/s) (stop, cancel=False)
+[strata] writing a tool call: calculate_portfolio_value: 213 of max 8192 tokens, 286.6 tok/s, 1 s
+[strata] writing a tool call: calculate_volatility_score: 541 of max 8192 tokens, 309.1 tok/s, 2 s
+[strata] done: 672 tokens in 2 s (305.8 tok/s) (stop, cancel=False)
+[strata] writing a tool call: check_risk_threshold: 167 of max 8192 tokens, 250.4 tok/s, 1 s
+[strata] done: 398 tokens in 2 s (287.9 tok/s) (stop, cancel=False)
+[strata] tool call complete: 262 of max 8192 tokens, 296.6 tok/s, 1 s
+[strata] done: 378 tokens in 1 s (318.5 tok/s) (stop, cancel=False)
+[strata] answering: 218 of max 8192 tokens, 241.5 tok/s, 1 s
+[strata] done: 432 tokens in 2 s (235.4 tok/s) (stop, cancel=False)
