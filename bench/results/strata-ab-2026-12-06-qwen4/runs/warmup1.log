@@ -1,0 +1,58 @@
+Starting strata-0.1.74.json on port 8090 (loading takes 1-3 minutes; the PC may be slow meanwhile) ...
+  still loading (2 s) ...
+Running the suite (about 3-10 minutes) ...
+warming up (not measured) ...
+  calibrated: about 1.08 tokens per word
+chat: 3 short questions x 3 runs, up to 100 new tokens
+  run 1 q1: decode 252.0 tok/s, first token 0.186 s, 100 tokens
+  run 1 q2: decode 215.6 tok/s, first token 0.172 s, 100 tokens
+  run 1 q3: decode 202.1 tok/s, first token 0.164 s, 100 tokens
+  run 2 q1: decode 274.1 tok/s, first token 0.185 s, 100 tokens
+  run 2 q2: decode 207.8 tok/s, first token 0.162 s, 100 tokens
+  run 2 q3: decode 210.6 tok/s, first token 0.176 s, 100 tokens
+  run 3 q1: decode 265.8 tok/s, first token 0.189 s, 100 tokens
+  run 3 q2: decode 194.8 tok/s, first token 0.165 s, 100 tokens
+  run 3 q3: decode 197.1 tok/s, first token 0.165 s, 100 tokens
+4K prompt: 3 fresh prompts of about 4096 tokens, 24 new tokens
+  run 1: 4020 tokens, prompt 3377.0 tok/s (0 reused), first token 1.234 s
+  run 2: 4020 tokens, prompt 3347.2 tok/s (0 reused), first token 1.226 s
+  run 3: 4020 tokens, prompt 3354.2 tok/s (0 reused), first token 1.232 s
+16K prompt: 3 fresh prompts of about 16384 tokens, 24 new tokens
+  run 1: 16058 tokens, prompt 3710.6 tok/s (0 reused), first token 4.344 s
+  run 2: 16058 tokens, prompt 3624.5 tok/s (0 reused), first token 4.453 s
+  run 3: 16058 tokens, prompt 3652.2 tok/s (0 reused), first token 4.427 s
+agent: a session of 6 turns with four tools, x 3 runs (corpus: repo_docs)
+  run 1 turn 0: prompt 546, reused 0, read 546, first token 0.383 s
+  run 1 turn 1: prompt 5689, reused 560, read 5129, first token 1.608 s
+  run 1 turn 2: prompt 7216, reused 5746, read 1470, first token 0.641 s
+  run 1 turn 3: prompt 10510, reused 7279, read 3231, first token 1.04 s
+  run 1 turn 4: prompt 12636, reused 10568, read 2068, first token 0.75 s
+  run 1 turn 5: prompt 15606, reused 12680, read 2926, first token 0.95 s
+  run 2 turn 0: prompt 546, reused 0, read 546, first token 0.468 s
+  run 2 turn 1: prompt 5719, reused 590, read 5129, first token 1.657 s
+  run 2 turn 2: prompt 7241, reused 5771, read 1470, first token 0.589 s
+  run 2 turn 3: prompt 10525, reused 7294, read 3231, first token 1.031 s
+  run 2 turn 4: prompt 12643, reused 10575, read 2068, first token 0.742 s
+  run 2 turn 5: prompt 15611, reused 12685, read 2926, first token 0.958 s
+  run 3 turn 0: prompt 546, reused 0, read 546, first token 0.491 s
+  run 3 turn 1: prompt 5689, reused 560, read 5129, first token 1.649 s
+  run 3 turn 2: prompt 7215, reused 5745, read 1470, first token 0.6 s
+  run 3 turn 3: prompt 10508, reused 7277, read 3231, first token 1.04 s
+  run 3 turn 4: prompt 12626, reused 10558, read 2068, first token 0.774 s
+  run 3 turn 5: prompt 15604, reused 12678, read 2926, first token 0.964 s
+
+Results (median, range over the runs):
+  chat decode tok/s                    210.60   (194.80 - 274.10, n=9)
+  chat first token (s)                   0.17   (0.16 - 0.19, n=9)
+  4K prompt tok/s                     3354.20   (3347.20 - 3377.00, n=3)
+  4K first token (s)                     1.23   (1.23 - 1.23, n=3)
+  16K prompt tok/s                    3652.20   (3624.50 - 3710.60, n=3)
+  16K first token (s)                    4.43   (4.34 - 4.45, n=3)
+  agent cache hit %                     71.30   (71.30 - 71.35, n=3)
+  agent re-read tokens/session           5.00   (5.00 - 5.00, n=3)
+  agent turn first token (s)             0.96   (0.59 - 1.66, n=15)
+  agent decode tok/s                   217.30   (189.20 - 240.80, n=15)
+
+Report: C:\development\ai\llm-stuff\bench\results\strata-ab-2026-12-06-qwen4\runs\warmup1\2026-12-06-community-rtx-3090-qwen4-35b-a3b-ud-iq4-xs\README.md
+Share it: open a pull request that adds the folder C:\development\ai\llm-stuff\bench\results\strata-ab-2026-12-06-qwen4\runs\warmup1\2026-12-06-community-rtx-3090-qwen4-35b-a3b-ud-iq4-xs (see docs/COMMUNITY_BENCHMARKS.md), or paste README.md into a GitHub issue. Home folders, user and host names and IP addresses are already replaced; read it once before you share it.
+For results other people can compare with, run the standard benchmark: strata bench run (docs/BENCHMARK_PROTOCOL.md).

@@ -107,6 +107,47 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-12-06: 0.2.28 / Qwen4 engine q4_lite 0.1.75.1 (from 0.1.74)
+
+Folder: `bench\results\strata-ab-2026-12-06-qwen4\`. The first Qwen4 A/B. The update changed only the Qwen4 engine
+(`strata-q4-lite`, in `engine-feed\shapes\q4_lite\engine\`); `terminal\engine` stayed on 0.1.73, so the usual
+Qwen3.8-Flash-Next A/B had nothing to compare. Config `qwen4-35b-st-base.json`: a copy of `Strata-data\qwen4-35b-st.json`
+(UD-IQ4_XS, 128K, int8 KV with 32K resident, MTP, Strata's own `--vram-reserve-mib 512`) with port 8090. The script
+replaces its `"exe": "component:strata-q4-lite"` with each version's `strata.exe`; `serve --plan` showed both keep MTP.
+Run with `-Engines` (both feed folders), a 15-minute settle and 2 warm-ups (0.1.74), 21:12-21:19. About 70 s per run:
+Qwen4 loads in seconds from the file cache and decodes at ~210 tok/s. A CPU-only video render (`stab_warp.py`, ~2.7
+cores) ran through all six runs; it was not on the GPU.
+
+| Metric (fwd / rev) | 0.1.74 | 0.1.75.1 |
+| --- | ---: | ---: |
+| 4K prompt tok/s | 3303 / 3285 | 4070 / 4089 |
+| 4K first token (s) | 1.24 / 1.25 | 1.01 / 1.01 |
+| 16K prompt tok/s | 3581 / 3597 | 4479 / 4462 |
+| 16K first token (s) | 4.53 / 4.50 | 3.64 / 3.63 |
+| chat decode tok/s | 211.0 / 208.1 | 206.4 / 216.3 |
+| chat first token (s) | 0.17 / 0.18 | 0.18 / 0.18 |
+| agent decode tok/s | 213.7 / 209.8 | 213.2 / 210.9 |
+| agent turn first token (s) | 0.96 / 0.97 | 0.81 / 0.80 |
+
+Result: **prompt reading +23-25% on 0.1.75.1, in both orders**; decode unchanged. 4K prompt +23.2% fwd / +24.5% rev,
+16K +25.1% / +24.0%, so time to first token drops 18-20% at 4K and 16K and ~16% per agent turn. The two warm-ups (0.1.74)
+read 3349-3354 tok/s at 4K, the same as the measured 0.1.74 runs, so no slow start. Decode is within the usual spread
+(both ~210 tok/s). Both engines: the same 19 sm_86 switches, every expert in the GPU cache (10,240 slots, 16.25 GiB, so
+the CPU prefill share is not armed), ~1,765 MiB VRAM free after loading. The one new log line on 0.1.75.1 is
+`the lent prompt buffers are sized for the request's own short last chunk (... STRATA_PREFILL_TAIL_LOAN=0 keeps the floor's)`,
+a likely source of the prefill gain (not tested separately).
+
+Kept: 0.1.75.1 with its defaults (the server starts the newest folder). llama-swap was started again by the script.
+
+Then Strata's standard benchmark on the live profile (`strata bench run --profile Strata-data\qwen4-35b-st.json`,
+standard-v1, track custom, `STRATA_COMPONENTS_DIR` = engine-feed, so 0.1.75.1), 21:20-21:21, started right after
+llama-swap was stopped again. Folder: `bench\results\strata-standard-2026-12-06-qwen4\`. Complete, 21 of 21 requests,
+52 s after the load. Thinking on at xhigh: prompt-4k 4,200 tok/s (TTFT 0.98 s), prompt-16k 4,630 tok/s (TTFT 3.58 s),
+decode 192-216 tok/s; all 9 performance requests reached the 512-token cap. Sanity **10/12** (instruction 3/4,
+retrieval 3/4, tool calls 4/4). The two misses, I2 and R4, have the right values (`[-4, 1, 2, 9]`,
+`{"north": "N-124", "south": "S-875"}`) inside a ```` ```json ```` fence, which the strict JSON check rejects. The
+protocol is Strata's Qwen3.8 one (`strata-qwen38-thinking-v1-draft.1`), run here on Qwen4.
+
 ### 2026-12-04: 0.2.27 / engine 0.1.73 (from 0.1.72)
 
 Folder: `bench\results\strata-ab-2026-12-04-0.1.73-r1600\`. The standard run: `--vram-reserve-mib 1600`
