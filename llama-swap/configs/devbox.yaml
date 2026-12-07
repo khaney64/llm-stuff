@@ -126,7 +126,7 @@ models:
     useModelName: inkling-2-mini-sq-20
 
   qwen4-35b-st:
-    name: Qwen 4 35B A3B UD-IQ4_XS (Strata, 128K, MTP)
+    name: Qwen 4 35B A3B UD-IQ4_XS (Strata, 256K, MTP)
     env:
       - PYTHONUTF8=1
       - STRATA_COMPONENTS_DIR=C:\development\ai\Strata\terminal\engine-feed

@@ -1,0 +1,28 @@
+=== server start 23:07:37
+=== session start 23:08:00
+
+[qwen4-st-256k] turn 0 files    ctx= 18856 (+ 18856) ttft=   4.25s gen= 593 decode=237.1 tok/s total=6.75s srv_computed=18856
+[qwen4-st-256k] turn 1 files    ctx= 35680 (+ 16231) ttft=   3.71s gen= 800 decode=219.6 tok/s total=7.35s srv_computed=16232
+[qwen4-st-256k] turn 2 files    ctx= 62683 (+ 26203) ttft=   6.22s gen= 800 decode=228.7 tok/s total=9.72s srv_computed=26204
+[qwen4-st-256k] turn 3 files    ctx= 97821 (+ 34338) ttft=   8.65s gen= 800 decode=213.6 tok/s total=12.39s srv_computed=34339
+[qwen4-st-256k] turn 4 files    ctx=128761 (+ 30140) ttft=   8.25s gen= 800 decode=220.7 tok/s total=11.87s srv_computed=30141
+[qwen4-st-256k] turn 5 files    ctx=161143 (+ 31582) ttft=   9.31s gen= 800 decode=247.8 tok/s total=12.54s srv_computed=31583
+[qwen4-st-256k] turn 6 files    ctx=194671 (+ 32728) ttft=  10.08s gen= 800 decode=291.2 tok/s total=12.82s srv_computed=32729
+[qwen4-st-256k] turn 7 files    ctx=227061 (+ 31590) ttft=  10.42s gen= 800 decode=193.2 tok/s total=14.56s srv_computed=31591
+[qwen4-st-256k] turn 8 files    ctx=246489 (+ 18628) ttft=   6.46s gen= 607 decode=260.3 tok/s total=8.79s srv_computed=18629
+[qwen4-st-256k] turn 9 followup ctx=247138 (+    42) ttft=   0.22s gen= 800 decode=305.4 tok/s total=2.83s srv_computed=43
+[qwen4-st-256k] turn 10 followup ctx=247972 (+    34) ttft=   0.19s gen= 800 decode=297.2 tok/s total=2.88s srv_computed=35
+[qwen4-st-256k] session total 102.5s
+=== needles start 23:09:43
+ 128k depth  10%: FOUND  (108,707 prompt tokens, 27 s)
+ 128k depth  50%: FOUND  (108,707 prompt tokens, 26 s)
+ 128k depth  90%: FOUND  (108,708 prompt tokens, 15 s)
+ 196k depth  10%: FOUND  (165,539 prompt tokens, 43 s)
+ 196k depth  50%: FOUND  (165,537 prompt tokens, 27 s)
+ 196k depth  90%: FOUND  (165,537 prompt tokens, 23 s)
+ 256k depth  10%: FOUND  (212,735 prompt tokens, 54 s)
+ 256k depth  50%: FOUND  (212,735 prompt tokens, 38 s)
+ 256k depth  90%: FOUND  (212,736 prompt tokens, 24 s)
+9 of 9 found
+=== done 23:14:28
+

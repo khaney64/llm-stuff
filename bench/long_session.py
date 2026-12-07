@@ -16,6 +16,7 @@ ap.add_argument("--targets", default="16000,32000,64000,96000,118000")
 ap.add_argument("--followups", type=int, default=2)
 ap.add_argument("--gen", type=int, default=800)
 ap.add_argument("--src", default=r"C:\development\ai\TensorFold\zig\src")
+ap.add_argument("--stop-at", type=int, default=130_000, help="stop when the context plus --gen would pass this")
 args = ap.parse_args()
 
 FILES = sorted(glob.glob(os.path.join(args.src, "**", "*.zig"), recursive=True))
@@ -116,7 +117,7 @@ for i, target in enumerate(plan):
     print(f"[{args.label}] turn {i} {m['kind']:8s} ctx={m['prompt_tokens']:>6} (+{m['new_prompt_tokens']:>6}) "
           f"ttft={m['ttft_s']:>7}s gen={m['gen_tokens']:>4} decode={m['decode_tps']} tok/s "
           f"total={m['total_s']}s srv_computed={m['server_prompt_computed']}", flush=True)
-    if (m["prompt_tokens"] or 0) + args.gen > 130_000:
+    if (m["prompt_tokens"] or 0) + args.gen > args.stop_at:
         print("context nearly full; stopping"); break
 
 res["session_total_s"] = round(time.time() - session_t0, 1)

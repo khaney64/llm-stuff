@@ -254,7 +254,8 @@ and SHA-256, so nothing was downloaded but the engine.
   the check listed `Engine for q4_lite   update available: 0.1.74 -> 0.1.75.1 (613 MB)`, and step 3 said
   `Engine for q4_lite updated from 0.1.74 to 0.1.75.1.` It keeps the old version next to the new one in
   `$Feed\shapes\q4_lite\engine\`, and the server starts the newest. When only this engine changes, skip step 4.
-- **What it runs with:** 128K, `--kv int8`, `--kv-resident 32768` (the rest of the K/V streams from 1.29 GiB of pinned
+- **What it runs with:** 256K since 2026-12-06 (`--max-context 262144`; 128K before, kept as
+  `Strata-data\qwen4-35b-st.json.bak-131k-20261206`), `--kv int8`, `--kv-resident 32768` (at 128K the rest of the K/V streamed from 1.29 GiB of pinned
   RAM), MTP drafting (`qwen4_mtp_mode auto`, spec 3), effort high, `--vram-reserve-mib 512` (Strata's choice; the
   engine still had 1,488-1,534 MiB free after the load). Expert cache 10,240 slots, 16.25 GiB. First request through
   llama-swap, load included: 53 s.

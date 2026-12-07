@@ -67,6 +67,38 @@ Time to first token, decode tok/s in brackets.
 - A CPU-only video render (~2.7 cores) ran on the machine during these runs; no setup had experts on the CPU except
   Qwen Flash (7,486 of its experts on the GPU).
 
+## Update: `qwen4-35b-st` at 256K (23:08-23:14)
+
+After this report the profile went from `--max-context 131072` to `262144`, because Hermes compacted three times at
+75% of 131K in an orchestrator run. Strata lists 128K/256K/512K/1M for the UD GGUF builds and calls the model natively
+1M (its claim, from `strata_control/qwen4_fit.py`). The card keeps the same 32,768 tokens of K/V; the whole K/V is in
+2.58 GiB of pinned RAM (1.29 GiB at 128K). Same session, targets to 250K, engine 0.1.75.1. Folder:
+`bench/results/qwen4-256k-2026-12-06/`.
+
+| Context | New tokens | First token | Prompt tok/s (new tokens) | Decode tok/s |
+| ---: | ---: | ---: | ---: | ---: |
+| 18.9K | 18.9K | 4.25 s | ~4,440 | 237 |
+| 62.7K | 26.2K | 6.22 s | ~4,210 | 229 |
+| 97.8K | 34.3K | 8.65 s | ~3,970 | 214 |
+| 128.8K | 30.1K | 8.25 s | ~3,650 | 221 |
+| 161.1K | 31.6K | 9.31 s | ~3,390 | 248 |
+| 194.7K | 32.7K | 10.08 s | ~3,250 | 291 |
+| 227.1K | 31.6K | 10.42 s | ~3,030 | 193 |
+| 246.5K | 18.6K | 6.46 s | ~2,880 | 260 |
+| follow-ups at ~248K | 34-42 | 0.19-0.22 s | | 297-305 |
+
+- **Decode holds to 248K** (193-305 tok/s, no trend). Session total 102.5 s.
+- **Reading new tokens slows with depth:** ~4,000 tok/s at 98K, ~3,000 at 227K (-25%). A 30K-token turn at 227K
+  still starts in ~10 s.
+- **Turns to 98K match the 128K profile** (4.25/3.71/6.22/8.65 s against 4.19/3.64/6.06/8.52 s), so the larger
+  context costs nothing below 128K.
+- **Needles (Strata's `tools/needle_bench.py`, depths 10/50/90): 9 of 9 found.** Its "128k/196k/256k" lengths are
+  character estimates; Qwen4's tokenizer made them 108.7K, 165.5K and **212.7K** prompt tokens. A cold 212.7K read took
+  54 s (~3,940 tok/s). Recall above 213K was not tested.
+
+llama-swap: the `qwen4-35b-st` entry name says 256K; nothing else in it changed. Hermes needs its own context setting
+for the model raised to 262,144, or it keeps compacting at 75% of 131K.
+
 ## Not tested
 
 - Thinking on. Hermes runs with thinking, which adds reasoning tokens at each setup's decode speed, so the decode gap
