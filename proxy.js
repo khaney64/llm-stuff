@@ -221,11 +221,15 @@ function applyModelGenerationPolicy(payload, config, detectedModel) {
     ? (control?.enabled ?? policy.thinkingDefault)
     : false;
 
-  if (!payload.chat_template_kwargs || typeof payload.chat_template_kwargs !== 'object' ||
-      Array.isArray(payload.chat_template_kwargs)) {
-    payload.chat_template_kwargs = {};
+  // A caller that names no thinking control on a model whose policy thinks by default gets the
+  // server's own default (a Strata profile's effort), not a forced enable_thinking=true.
+  if (control || !thinkingEnabled) {
+    if (!payload.chat_template_kwargs || typeof payload.chat_template_kwargs !== 'object' ||
+        Array.isArray(payload.chat_template_kwargs)) {
+      payload.chat_template_kwargs = {};
+    }
+    payload.chat_template_kwargs.enable_thinking = thinkingEnabled;
   }
-  payload.chat_template_kwargs.enable_thinking = thinkingEnabled;
 
   if (thinkingEnabled) {
     const requestedBudget = positiveIntegerOrNull(payload.thinking_budget_tokens);

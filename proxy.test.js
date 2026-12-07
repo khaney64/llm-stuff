@@ -60,8 +60,26 @@ test('model policy applies defaults, aliases, and ceilings', () => {
 
 test('reasoning policy honors caller thinking controls and budgets', () => {
   const defaults = transformWithPolicy({ model: 'qwen36-35b' });
-  assert.equal(defaults.chat_template_kwargs.enable_thinking, true);
+  assert.equal(defaults.chat_template_kwargs?.enable_thinking, undefined);
   assert.equal(defaults.thinking_budget_tokens, 4096);
+
+  const kept = transformWithPolicy({ model: 'qwen36-35b', chat_template_kwargs: { reasoning_effort: 'low' } });
+  assert.deepEqual(kept.chat_template_kwargs, { reasoning_effort: 'low' });
+
+  const enabled = transformWithPolicy({ model: 'qwen36-35b', chat_template_kwargs: { enable_thinking: true } });
+  assert.equal(enabled.chat_template_kwargs.enable_thinking, true);
+
+  const effortOnly = transformWithPolicy({ model: 'qwen36-35b', reasoning_effort: 'low' });
+  assert.equal(effortOnly.chat_template_kwargs.enable_thinking, true);
+
+  for (const [model, budget] of [['qwen4-35b-st', 4096], ['qwen4-35b-a3b-ud-iq4_xs', 4096],
+    ['inkling', 8192], ['inkling-2-mini-sq-20', 8192]]) {
+    const unnamed = transformWithPolicy({ model });
+    assert.equal(unnamed.chat_template_kwargs?.enable_thinking, undefined, model);
+    assert.equal(unnamed.thinking_budget_tokens, budget, model);
+  }
+  assert.equal(transformWithPolicy({ model: 'inkling', reasoning_effort: 'high', thinking_budget_tokens: 50000 })
+    .thinking_budget_tokens, 16384);
 
   const disabled = transformWithPolicy({
     model: 'qwen36-35b',
