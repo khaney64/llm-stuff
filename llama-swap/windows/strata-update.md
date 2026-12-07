@@ -59,6 +59,7 @@ The check reads the feed and changes nothing. Look for
 `Engine   update available: 0.1.64 -> 0.1.65` and `selected for this PC: 0.1.65 windows-x86_64-cuda-cuda13`.
 Up to 0.2.24 the check did not mention the Inkling engine. On 0.2.27 it lists it too:
 `Engine for inkling2   update available: 0.1.72 -> 0.1.73 (446 MB)`.
+From 0.2.28 it lists the Qwen4 engine as well (`Engine for q4_lite ...`, see "Qwen4" below).
 
 Before going on, read the release notes (`gh release view -R Niko1221/Strata`) for removed or renamed flags,
 moved paths and new defaults. If the checkout was older than 0.2.16, `strata.py` and `data\` moved under
@@ -249,7 +250,10 @@ and SHA-256, so nothing was downloaded but the engine.
   the shards; the pack in `D:\packs\qwen4-35b-a3b-ud-iq4_xs` (0.76 GB). llama.cpp still reads the shards themselves.
 - **Engine:** `"exe": "component:strata-q4-lite"`, in `$Feed\shapes\q4_lite\engine\<ver>\` (0.1.74). The process is
   named `strata.exe` (the GGUF builds run the q4_lite `strata`, not `strata-q4-lite.exe`): check its path, not its
-  name. The llama-swap entry sets `STRATA_COMPONENTS_DIR` like `inkling`, so step 3 should update it too (not seen yet).
+  name. The llama-swap entry sets `STRATA_COMPONENTS_DIR` like `inkling`, so step 3 updates it too. Seen on 0.2.28:
+  the check listed `Engine for q4_lite   update available: 0.1.74 -> 0.1.75.1 (613 MB)`, and step 3 said
+  `Engine for q4_lite updated from 0.1.74 to 0.1.75.1.` It keeps the old version next to the new one in
+  `$Feed\shapes\q4_lite\engine\`, and the server starts the newest. When only this engine changes, skip step 4.
 - **What it runs with:** 128K, `--kv int8`, `--kv-resident 32768` (the rest of the K/V streams from 1.29 GiB of pinned
   RAM), MTP drafting (`qwen4_mtp_mode auto`, spec 3), effort high, `--vram-reserve-mib 512` (Strata's choice; the
   engine still had 1,488-1,534 MiB free after the load). Expert cache 10,240 slots, 16.25 GiB. First request through
