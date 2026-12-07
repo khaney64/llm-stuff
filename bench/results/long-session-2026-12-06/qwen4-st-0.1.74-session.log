@@ -1,0 +1,8 @@
+[qwen4-st-0.1.74] turn 0 files    ctx= 18855 (+ 18855) ttft=   5.23s gen= 456 decode=236.9 tok/s total=7.15s srv_computed=18855
+[qwen4-st-0.1.74] turn 1 files    ctx= 35542 (+ 16231) ttft=   4.53s gen= 800 decode=230.1 tok/s total=8.0s srv_computed=16232
+[qwen4-st-0.1.74] turn 2 files    ctx= 62545 (+ 26203) ttft=   7.56s gen= 800 decode=231.7 tok/s total=11.01s srv_computed=26204
+[qwen4-st-0.1.74] turn 3 files    ctx= 97683 (+ 34338) ttft=  10.54s gen= 800 decode=208.3 tok/s total=14.37s srv_computed=34339
+[qwen4-st-0.1.74] turn 4 files    ctx=118808 (+ 20325) ttft=   7.04s gen= 800 decode=218.5 tok/s total=10.7s srv_computed=21130
+[qwen4-st-0.1.74] turn 5 followup ctx=119643 (+    35) ttft=   0.51s gen= 800 decode=265.9 tok/s total=3.52s srv_computed=840
+[qwen4-st-0.1.74] turn 6 followup ctx=120486 (+    43) ttft=   0.18s gen= 800 decode=319.3 tok/s total=2.69s srv_computed=44
+[qwen4-st-0.1.74] session total 57.4s

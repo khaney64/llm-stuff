@@ -1,0 +1,12 @@
+=== qwen4-35b-llamacpp server start 22:07:33
+=== qwen4-35b-llamacpp session start 22:07:48
+
+[qwen4-35b-llamacpp] turn 0 files    ctx= 18856 (+ 18856) ttft=   5.04s gen= 446 decode=97.6 tok/s total=9.61s srv_computed=18843
+[qwen4-35b-llamacpp] turn 1 files    ctx= 35533 (+ 16231) ttft=   4.55s gen= 800 decode=86.3 tok/s total=13.82s srv_computed=16232
+[qwen4-35b-llamacpp] turn 2 files    ctx= 62536 (+ 26203) ttft=    6.7s gen= 800 decode=72.8 tok/s total=17.68s srv_computed=26204
+[qwen4-35b-llamacpp] turn 3 files    ctx= 82158 (+ 18822) ttft=   5.22s gen= 800 decode=65.7 tok/s total=17.37s srv_computed=18823
+[qwen4-35b-llamacpp] turn 4 followup ctx= 83003 (+    45) ttft=   0.18s gen= 800 decode=66.0 tok/s total=12.28s srv_computed=46
+[qwen4-35b-llamacpp] turn 5 followup ctx= 83839 (+    36) ttft=    0.2s gen= 800 decode=65.8 tok/s total=12.35s srv_computed=37
+[qwen4-35b-llamacpp] session total 83.1s
+=== done 22:09:19
+

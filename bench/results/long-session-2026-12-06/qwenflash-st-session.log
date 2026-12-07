@@ -1,0 +1,8 @@
+[qwenflash-st] turn 0 files    ctx= 18841 (+ 18841) ttft=   7.83s gen= 382 decode=82.2 tok/s total=12.53s srv_computed=18841
+[qwenflash-st] turn 1 files    ctx= 35456 (+ 16233) ttft=   6.88s gen= 717 decode=108.5 tok/s total=13.51s srv_computed=16234
+[qwenflash-st] turn 2 files    ctx= 62377 (+ 26204) ttft=  10.94s gen= 800 decode=120.1 tok/s total=17.6s srv_computed=26205
+[qwenflash-st] turn 3 files    ctx= 97516 (+ 34339) ttft=  14.68s gen= 605 decode=116.0 tok/s total=19.89s srv_computed=34340
+[qwenflash-st] turn 4 files    ctx=118449 (+ 20328) ttft=   9.22s gen= 800 decode=113.5 tok/s total=16.26s srv_computed=20329
+[qwenflash-st] turn 5 followup ctx=119288 (+    39) ttft=    0.5s gen= 800 decode=117.6 tok/s total=7.3s srv_computed=40
+[qwenflash-st] turn 6 followup ctx=120133 (+    45) ttft=   0.55s gen= 800 decode=124.2 tok/s total=6.98s srv_computed=46
+[qwenflash-st] session total 94.1s
