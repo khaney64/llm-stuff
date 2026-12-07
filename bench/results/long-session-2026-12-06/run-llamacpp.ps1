@@ -1,13 +1,15 @@
 # The same growing-context session on llama.cpp qwen4-35b (llama-swap's entry: server.ps1 -Build b12991, 85K context,
 # q8_0 K/V, no MTP). Its context stops at 85,000, so the targets end at 80K (16K, 32K, 64K, 80K, then 2 follow-ups).
 # Waits for run.ps1 to finish, then stops llama-swap, runs a standalone server on :8082, restarts llama-swap.
+# -Build picks the llama.cpp build: b12991 (the first run, label qwen4-35b-llamacpp), b13041 (label ...-b13041).
+param([string]$Build = "b12991")
 $ErrorActionPreference = "Stop"
 $Out    = $PSScriptRoot
 $SysPy  = "C:\Python312\python.exe"
 $Bench  = "C:\development\ai\llm-stuff\bench"
 $Manage = "C:\development\ai\llm-stuff\llama-swap\windows\manage.ps1"
 $Base   = "http://127.0.0.1:8082"
-$l      = "qwen4-35b-llamacpp"
+$l      = if ($Build -eq "b12991") { "qwen4-35b-llamacpp" } else { "qwen4-35b-llamacpp-$Build" }
 
 while (-not (Select-String -Path "$Out\run.log" -Pattern "=== done" -Quiet -ErrorAction SilentlyContinue)) { Start-Sleep 3 }
 Start-Sleep 5
@@ -19,7 +21,7 @@ try {
     "=== $l server start $(Get-Date -Format HH:mm:ss)"
     $proc = Start-Process -FilePath "$PSHOME\pwsh.exe" -PassThru -NoNewWindow `
         -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\development\ai\llama.cpp\pre-built\server.ps1",
-                      "-Build", "b12991", "-Model", "qwen4-35b", "-Port", "8082", "-ListenHost", "127.0.0.1" `
+                      "-Build", $Build, "-Model", "qwen4-35b", "-Port", "8082", "-ListenHost", "127.0.0.1" `
         -RedirectStandardOutput "$Out\$l-server.out.log" -RedirectStandardError "$Out\$l-server.err.log"
     $ready = $false
     for ($i = 0; $i -lt 180; $i++) {

@@ -53,6 +53,11 @@ Time to first token, decode tok/s in brackets.
 | **Turns 0-2** | to 62.5K | **22.8 s** | 26.2 s | 43.6 s | 41.1 s |
 | **Session** | | **50.4 s** (to 120K) | 57.4 s (to 120K) | 94.1 s (to 120K) | 83.1 s (to 84K) |
 
+- **llama.cpp b13041** (installed after these runs; llama-swap's 17 llama.cpp entries now use it): the same session,
+  22:16-22:18, gave 4.73 s (100), 4.40 s (88), 6.44 s (74), 5.04 s (66.5), follow-ups 0.18/0.20 s (65.6), session
+  81.9 s against b12991's 83.1 s. Decode +1-2%, first token 3-6% sooner: within single-run noise, and the decode still
+  falls by a third with context. The build's Qwen4 change for this setup is `#33707` (fuses three CUDA ops that ran 80
+  times per token); its MTP fixes do not apply to `qwen4-35b`.
 - **Prompt reading:** llama.cpp is close to Strata 0.1.74 and a little behind 0.1.75.1. Its 82K turn is quick only
   because it added 18.8K tokens, against Strata's 34.3K at 97.7K.
 - **Decode** is where the setups part: Strata Qwen4 ~230, Strata Qwen Flash ~115, llama.cpp Qwen4 98 falling to 66.
@@ -66,9 +71,8 @@ Time to first token, decode tok/s in brackets.
 
 - Thinking on. Hermes runs with thinking, which adds reasoning tokens at each setup's decode speed, so the decode gap
   above grows with it.
-- llama.cpp `qwen4-35b-mtp` and newer llama.cpp builds. b13041 (2026-12-07) has `#33707` (fuses three CUDA ops that
-  ran 80 times per token on Qwen4, no numbers given) and two MTP fixes (`#33702`, `#33778`: draft acceptance on code
-  66.8% -> 73.2% at depth 3). The MTP bugs `#33673` and `#30860` are still open.
+- llama.cpp `qwen4-35b-mtp`. b13041 has two MTP fixes (`#33702`, `#33778`: draft acceptance on code 66.8% -> 73.2% at
+  depth 3) that would apply there. The MTP bugs `#33673` and `#30860` are still open.
 - One session per setup: decode ranges on this card are wide (the Strata bench sees +/-20%), but the gaps here are
   2x and hold on every turn.
 
