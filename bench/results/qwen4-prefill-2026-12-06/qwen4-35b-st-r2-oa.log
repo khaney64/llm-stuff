@@ -1,0 +1,4 @@
+[qwen4-35b-st-r2] prefill/8k: prompt=7794 gen=44 ttft=1.793s prefill=4347.4 tok/s decode=207.5 tok/s total=2.001s
+[qwen4-35b-st-r2] prefill/32k: prompt=30404 gen=42 ttft=6.723s prefill=4522.4 tok/s decode=220.9 tok/s total=6.92s
+[qwen4-35b-st-r2] prefill/60k: prompt=61309 gen=45 ttft=14.061s prefill=4360.1 tok/s decode=204.5 tok/s total=14.278s
+saved C:\development\ai\llm-stuff\bench\results\qwen4-prefill-2026-12-06\qwen4-35b-st-r2-oa.json

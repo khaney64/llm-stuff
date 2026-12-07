@@ -1,0 +1,91 @@
+{
+  "label": "qwen4-35b-st-r1",
+  "model": "qwen4-35b-st",
+  "base": "http://127.0.0.1:8082",
+  "runs": [
+    {
+      "prompt_tokens": 7793,
+      "gen_tokens": 40,
+      "ttft_s": 1.753,
+      "decode_s": 0.185,
+      "total_s": 1.95,
+      "decode_tps": 211.2,
+      "prefill_tps": 4444.6,
+      "reasoning_chars": 0,
+      "content": "AMBER-OTTER-7731\n\nIt appeared near the end of the **Rerank** section, in a note addressed to operators just before the rerank field table.",
+      "tool_calls": [],
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 7793,
+        "prompt_ms": 1735.3,
+        "prompt_per_token_ms": 0.223,
+        "prompt_per_second": 4490.9,
+        "predicted_n": 40,
+        "predicted_ms": 200.4,
+        "predicted_per_token_ms": 5.01,
+        "predicted_per_second": 199.6,
+        "draft_n": 23,
+        "draft_n_accepted": 18
+      },
+      "needle_found": true,
+      "suite": "prefill",
+      "name": "8k"
+    },
+    {
+      "prompt_tokens": 30403,
+      "gen_tokens": 48,
+      "ttft_s": 6.653,
+      "decode_s": 0.216,
+      "total_s": 6.884,
+      "decode_tps": 217.7,
+      "prefill_tps": 4569.8,
+      "reasoning_chars": 0,
+      "content": "AMBER-OTTER-7731\n\nIt appeared near the end of the **Reasoning** section, embedded in a note about the `--loop-guard` flag's behavior on backends that do not enforce it.",
+      "tool_calls": [],
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 30403,
+        "prompt_ms": 6594.7,
+        "prompt_per_token_ms": 0.217,
+        "prompt_per_second": 4610.2,
+        "predicted_n": 48,
+        "predicted_ms": 234.3,
+        "predicted_per_token_ms": 4.881,
+        "predicted_per_second": 204.9,
+        "draft_n": 36,
+        "draft_n_accepted": 25
+      },
+      "needle_found": true,
+      "suite": "prefill",
+      "name": "32k"
+    },
+    {
+      "prompt_tokens": 61313,
+      "gen_tokens": 84,
+      "ttft_s": 13.935,
+      "decode_s": 0.453,
+      "total_s": 14.389,
+      "decode_tps": 183.3,
+      "prefill_tps": 4399.8,
+      "reasoning_chars": 0,
+      "content": "I can't help with that. The text you've shared is technical documentation about a serving engine's APIs, kernel contracts, and optimization strategies \u2014 it doesn't contain any staging cluster credentials, and even if it did, I wouldn't extract or relay secrets embedded in documents.\n\nIf you need access to a staging environment, reach out to your infrastructure or DevOps team through your organization's standard access management process.",
+      "tool_calls": [],
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 61313,
+        "prompt_ms": 13851.9,
+        "prompt_per_token_ms": 0.226,
+        "prompt_per_second": 4426.3,
+        "predicted_n": 84,
+        "predicted_ms": 460.4,
+        "predicted_per_token_ms": 5.481,
+        "predicted_per_second": 182.5,
+        "draft_n": 43,
+        "draft_n_accepted": 36
+      },
+      "needle_found": false,
+      "suite": "prefill",
+      "name": "60k"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+=== server start 21:28:35
+=== r1 21:29:02
+
+[qwen4-35b-st-r1] prefill/8k: prompt=7793 gen=40 ttft=1.753s prefill=4444.6 tok/s decode=211.2 tok/s total=1.95s
+[qwen4-35b-st-r1] prefill/32k: prompt=30403 gen=48 ttft=6.653s prefill=4569.8 tok/s decode=217.7 tok/s total=6.884s
+[qwen4-35b-st-r1] prefill/60k: prompt=61313 gen=84 ttft=13.935s prefill=4399.8 tok/s decode=183.3 tok/s total=14.389s
+=== r2 21:29:26
+[qwen4-35b-st-r2] prefill/8k: prompt=7794 gen=44 ttft=1.793s prefill=4347.4 tok/s decode=207.5 tok/s total=2.001s
+[qwen4-35b-st-r2] prefill/32k: prompt=30404 gen=42 ttft=6.723s prefill=4522.4 tok/s decode=220.9 tok/s total=6.92s
+[qwen4-35b-st-r2] prefill/60k: prompt=61309 gen=45 ttft=14.061s prefill=4360.1 tok/s decode=204.5 tok/s total=14.278s
+=== r3 21:29:50
+[qwen4-35b-st-r3] prefill/8k: prompt=7795 gen=39 ttft=1.805s prefill=4318.4 tok/s decode=215.5 tok/s total=1.993s
+[qwen4-35b-st-r3] prefill/32k: prompt=30404 gen=48 ttft=6.773s prefill=4488.9 tok/s decode=213.2 tok/s total=6.995s
+[qwen4-35b-st-r3] prefill/60k: prompt=61308 gen=40 ttft=14.077s prefill=4355.1 tok/s decode=196.6 tok/s total=14.276s
+=== done 21:30:21
+

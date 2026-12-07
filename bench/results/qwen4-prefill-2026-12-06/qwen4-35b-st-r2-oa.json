@@ -1,0 +1,91 @@
+{
+  "label": "qwen4-35b-st-r2",
+  "model": "qwen4-35b-st",
+  "base": "http://127.0.0.1:8082",
+  "runs": [
+    {
+      "prompt_tokens": 7794,
+      "gen_tokens": 44,
+      "ttft_s": 1.793,
+      "decode_s": 0.207,
+      "total_s": 2.001,
+      "decode_tps": 207.5,
+      "prefill_tps": 4347.4,
+      "reasoning_chars": 0,
+      "content": "AMBER-OTTER-7731\n\nThe passphrase appeared in a note embedded near the **Rerank** section, between the paragraph about reranker-only error responses and the rerank field table.",
+      "tool_calls": [],
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 7794,
+        "prompt_ms": 1754.8,
+        "prompt_per_token_ms": 0.225,
+        "prompt_per_second": 4441.5,
+        "predicted_n": 44,
+        "predicted_ms": 212.5,
+        "predicted_per_token_ms": 4.83,
+        "predicted_per_second": 207.1,
+        "draft_n": 27,
+        "draft_n_accepted": 21
+      },
+      "needle_found": true,
+      "suite": "prefill",
+      "name": "8k"
+    },
+    {
+      "prompt_tokens": 30404,
+      "gen_tokens": 42,
+      "ttft_s": 6.723,
+      "decode_s": 0.186,
+      "total_s": 6.92,
+      "decode_tps": 220.9,
+      "prefill_tps": 4522.4,
+      "reasoning_chars": 0,
+      "content": "AMBER-OTTER-7731\n\nThe passphrase appeared in a note embedded near the end of the **Reasoning** section, within the discussion of the `--loop-guard` flag.",
+      "tool_calls": [],
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 30404,
+        "prompt_ms": 6669.1,
+        "prompt_per_token_ms": 0.219,
+        "prompt_per_second": 4558.9,
+        "predicted_n": 42,
+        "predicted_ms": 202.7,
+        "predicted_per_token_ms": 4.826,
+        "predicted_per_second": 207.2,
+        "draft_n": 31,
+        "draft_n_accepted": 22
+      },
+      "needle_found": true,
+      "suite": "prefill",
+      "name": "32k"
+    },
+    {
+      "prompt_tokens": 61309,
+      "gen_tokens": 45,
+      "ttft_s": 14.061,
+      "decode_s": 0.215,
+      "total_s": 14.278,
+      "decode_tps": 204.5,
+      "prefill_tps": 4360.1,
+      "reasoning_chars": 0,
+      "content": "AMBER-OTTER-7731\n\nIt appeared near the end of the \"Kernel contract\" section, in a note about operators placed just before the \"Qwen3.8 Flash Next\" section.",
+      "tool_calls": [],
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 61309,
+        "prompt_ms": 13987.2,
+        "prompt_per_token_ms": 0.228,
+        "prompt_per_second": 4383.2,
+        "predicted_n": 45,
+        "predicted_ms": 221.1,
+        "predicted_per_token_ms": 4.913,
+        "predicted_per_second": 203.5,
+        "draft_n": 27,
+        "draft_n_accepted": 23
+      },
+      "needle_found": true,
+      "suite": "prefill",
+      "name": "60k"
+    }
+  ]
+}

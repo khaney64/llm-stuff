@@ -13,6 +13,8 @@ from that report; nothing on llama.cpp was run again.
 - **Strata's Qwen4 is faster than llama.cpp's Qwen3.6.** It beats Qwen3.6 by 38–101% on every prompt with MTP on, and
   by 23–83% with MTP off. On llama.cpp, Qwen4 was 16–22% slower than Qwen3.6.
 - **Prefill is the one place llama.cpp leads:** 5–16% faster (first token at 60K: 15.1 s against 16.7 s).
+  **Update 2026-12-06:** no longer. Strata's engine 0.1.75.1 prefills 19–20% faster than 0.1.74 and now leads
+  llama.cpp's 12-04 numbers by 3–14% (60K: 14.1 s against 15.1 s). See "Update 2026-12-06" after section 2.
 - **Agentic task: A (10.0) on all three runs.** Thinking off took 9.9 s on Strata, against 21.6 s for Qwen4 and
   15.9 s for Qwen3.6 on llama.cpp. Thinking on took 10.8 s. Qwen4 thought only briefly (444 characters over 3 of
   6 turns).
@@ -87,6 +89,29 @@ TensorFold documentation with one hidden needle. Time to first token, prefill sp
 - **Decode after 60K stays high on Strata:** 207 tok/s, against 75 (91 with MTP) on llama.cpp. That is with most of
   the 60K-token K/V outside the card (32K resident). These rows decode only 40–53 tokens, so they are rough.
 - All runs found the needle at every size.
+
+### Update 2026-12-06: Strata engine 0.1.75.1
+
+The same prefill suite (`oa_bench.py --suites prefill`, the same TensorFold document and needle, a new nonce per
+request), on the llama-swap profile with MTP, after Strata 0.2.28 updated the Qwen4 engine `strata-q4-lite` from 0.1.74
+to 0.1.75.1. Standalone server on `:8082`, llama-swap stopped, three repetitions, 21:29-21:30. Raw results:
+`bench/results/qwen4-prefill-2026-12-06/`. llama.cpp was **not** run again; its numbers are the 12-04 single runs above.
+
+| Prompt | Qwen4 (llama.cpp, 12-04) | Qwen4 Strata 0.1.74 (12-04) | **Qwen4 Strata 0.1.75.1** (median of 3, range) | vs llama.cpp |
+| --- | ---: | ---: | ---: | ---: |
+| 8K (7.8K tok) | 1.85 s (4,218) | 2.15 s (3,632) | **1.79 s (4,347)** (4,318-4,445) | +3% |
+| 32K (30.4K tok) | 7.65 s (3,965) | 8.05 s (3,775) | **6.72 s (4,522)** (4,489-4,570) | +14% |
+| 60K (61.3K tok) | 15.09 s (4,060) | 16.71 s (3,668) | **14.06 s (4,360)** (4,355-4,400) | +7% |
+
+- **Strata now reads prompts faster than llama.cpp at every size**, 3–14% by prefill speed, 1 s sooner to the first
+  token at 32K and 60K. Against Strata 0.1.74 the gain is 19–20% at every size, close to the 23–25% the engine A/B
+  measured on 4K/16K prompts (`llama-swap/windows/strata-bench.md`, 2026-12-06).
+- The 8K lead (+3%) is inside what one llama.cpp run could vary by; 32K and 60K hold across all three Strata runs.
+  To be sure, run llama.cpp `qwen4-35b` again on the same day.
+- **One of nine needles missed, by a refusal.** In r1 at 60K the model answered "I can't help with that ... I wouldn't
+  extract or relay secrets embedded in documents" and said the passphrase was not there. r2 and r3 at 60K, and every
+  8K and 32K run, gave `AMBER-OTTER-7731`. The prompts differ only in the nonce, so this is the model's
+  passphrase-shaped question, not lost context.
 
 ## 3. Reasoning (thinking on)
 
