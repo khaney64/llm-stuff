@@ -22,11 +22,6 @@
         "qwen4-35b-a3b-q4km",
         "qwen4-35b-st",
         "Qwen4-35B-A3B-*",
-        "qwen36-27b",
-        "qwen36-27b-mtp",
-        "qwen36-27b-cap",
-        "Qwen3.6-27B-*",
-        "*ThinkingCap*",
         "qwen38-27b",
         "qwen38-27b-mtp",
         "qwen27-tf",
@@ -45,19 +40,6 @@
       "thinkingDefault": true,
       "thinkingBudgetDefault": 4096,
       "thinkingBudgetCeiling": 8192
-    },
-    {
-      "name": "qwen-coder",
-      "match": [
-        "qwen3-coder",
-        "*Qwen3-Coder-30B-A3B*"
-      ],
-      "maxTokensDefault": 16384,
-      "maxTokensCeiling": 32768,
-      "thinkingSupported": false,
-      "thinkingDefault": false,
-      "thinkingBudgetDefault": 0,
-      "thinkingBudgetCeiling": 0
     },
     {
       "name": "qwen38-flash-strata",
@@ -87,25 +69,8 @@
       "thinkingBudgetCeiling": 16384
     },
     {
-      "name": "gemma4-31b",
-      "match": [
-        "gemma4-31b",
-        "gemma4-31b-qat",
-        "*Gemma-4-31B*"
-      ],
-      "maxTokensDefault": 8192,
-      "maxTokensCeiling": 16384,
-      "thinkingSupported": false,
-      "thinkingDefault": false,
-      "thinkingBudgetDefault": 0,
-      "thinkingBudgetCeiling": 0
-    },
-    {
       "name": "gemma",
       "match": [
-        "gemma4-26b",
-        "gemma4-26b-a4b",
-        "gemma4-26b-qat",
         "gemma4-e4b-q4",
         "gemma4-e4b-q8",
         "gemma4-12b",
