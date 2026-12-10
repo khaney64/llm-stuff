@@ -11,7 +11,7 @@
 # Environment:
 #   VARIANTS="name:version:KEY=VAL[,KEY=VAL]"  extra runs with env switches, space separated,
 #                                             e.g. VARIANTS="0.1.65-sm89off:0.1.65:STRATA_SM89_PERF=0"
-#   BASE_CONFIG   bench config (default $STRATA/strata-iq3_s.json, the IQ3_S config the 11-17 reports used)
+#   BASE_CONFIG   bench config (default $STRATA/terminal/strata-iq3_s.json, the IQ3_S config the 11-17 reports used)
 #   WARMUP_RUNS   discarded warm-up runs of the first engine (default 1)
 #   SETTLE_MIN    minutes to wait after stopping llama-swap (default 0)
 #   NO_STACK=1    do not stop / start llama-swap
@@ -20,11 +20,11 @@ set -euo pipefail
 
 STRATA=${STRATA:-/home/kevin/Strata}
 MANAGE=/home/kevin/llm-stuff/llama-swap/linux/manage.sh
-BASE_CONFIG=${BASE_CONFIG:-$STRATA/strata-iq3_s.json}
+BASE_CONFIG=${BASE_CONFIG:-$STRATA/terminal/strata-iq3_s.json}
 WARMUP_RUNS=${WARMUP_RUNS:-1}
 SETTLE_MIN=${SETTLE_MIN:-0}
 OUT_DIR=${OUT_DIR:-/home/kevin/llm-stuff/bench/results/strata-ab-$(date +%F)-llmserver}
-PY=$STRATA/.venv/bin/python
+PY=$STRATA/terminal/.venv/bin/python
 FEED=$STRATA/engine-feed
 export STRATA_COMPONENTS_DIR=$FEED
 
