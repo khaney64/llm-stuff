@@ -44,6 +44,29 @@ Then add a section to the results log below and commit the results folder with i
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, per-run reports and `summary.md`
 are in the folder named in each section.
 
+### 2026-12-03: 0.2.24 / engine 0.1.72 (from 0.1.69)
+
+Folder: `bench/results/strata-ab-2026-12-03-llmserver/`. Engines 0.1.69 and 0.1.72 from `engine-feed/engine/`,
+defaults. Both print `sm_89 (Ada): 17 speed switches on` in every run. Warm-up + 4 runs, 16:44-16:56.
+
+| Metric (fwd / rev) | 0.1.69 | 0.1.72 | 0.1.72 vs 0.1.69 |
+| --- | ---: | ---: | ---: |
+| 4K prompt tok/s | 1969 / 1948 | 1938 / 1946 | none (under 2%, not in both orders) |
+| 4K first token (s) | 2.07 / 2.10 | 2.11 / 2.10 | none |
+| 16K prompt tok/s | 2197 / 2202 | 2188 / 2197 | none (under 1%) |
+| 16K first token (s) | 7.34 / 7.33 | 7.37 / 7.34 | none |
+| chat decode tok/s | 44.8 / 43.7 | 44.0 / 43.5 | none (noise) |
+| chat first token (s) | 0.70 / 0.69 | 0.68 / 0.69 | none |
+| agent decode tok/s | 48.7 / 49.1 | 47.3 / 48.6 | none (noise) |
+| agent turn first token (s) | 2.38 / 2.39 | 2.40 / 2.39 | none |
+
+Result: **no change on this setup.** 0.2.24's FP8 K/V default (`--kv auto`) does not apply: both the bench config
+and llama-swap's profile set `--kv int8`, and the FP8 rule is in the Inkling path. `--deterministic` is opt-in, off.
+
+Kept: 0.1.72 with its defaults. llama-swap's profile only had its two `exe` paths changed.
+Note: from 0.2.24 `strata update` keeps only the active engine + one previous; 0.1.59 and 0.1.67 were moved out of
+`engine-feed/engine/` during the update and put back afterwards.
+
 ### 2026-11-26: 0.2.22 / engine 0.1.69 (from 0.1.67)
 
 Folder: `bench/results/strata-ab-2026-11-26-llmserver/`. Engines 0.1.67 and 0.1.69 from `engine-feed/engine/`,
@@ -156,3 +179,16 @@ server. Its prompt speeds match today's within 1%. The decode gap is not the eng
 (about +/-20%) or the newer bench / server (the agent turns are shorter now). Not investigated.
 
 Kept: 0.1.65 with its defaults. llama-swap's profile was not changed.
+
+## 2026-12-10: engine 0.1.73 vs 0.1.72 (Strata 0.2.29)
+
+Same method and config (`terminal/strata-iq3_s.json`), warm-up discarded. Results: `bench/results/strata-ab-2026-12-10-llmserver/`.
+
+| Metric (median) | 0.1.72 fwd / rev | 0.1.73 fwd / rev | 0.1.73 vs 0.1.72 |
+|---|---|---|---|
+| 4K prompt tok/s | 1950 / 1948 | 1946 / 1948 | 0% |
+| 16K prompt tok/s | 2203 / 2204 | 2204 / 2202 | 0% |
+| chat decode tok/s | 44.1 / 43.9 | 43.9 / 44.5 | noise |
+| agent decode tok/s | 48.1 / 45.8 | 48.0 / 48.5 | noise |
+
+No change. Both engines print the same `sm_89 (Ada): 17 speed switches on` line.

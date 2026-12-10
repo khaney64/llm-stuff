@@ -1,7 +1,13 @@
 # Updating Strata (llama-swap setup)
 
 How to update the Strata checkout and engine so llama-swap runs the new version.
-Last done 2026-11-26: 0.2.21.1 / engine 0.1.67 → 0.2.22 / engine 0.1.69 (Control 0.1.69, no path changes).
+Last done 2026-12-10: 0.2.24 / engine 0.1.72 → 0.2.29 / engine 0.1.73 (Control 0.1.78, no path changes).
+Note: the 0.2.29 AGENTS.md says engine 0.1.74, but the feed's linux-x86_64-cuda-cuda13 engine is 0.1.73.
+Before that 2026-12-03: 0.2.22 / engine 0.1.69 → 0.2.24 / engine 0.1.72 (Control 0.1.72, no path changes).
+From 0.2.24 `strata update` keeps only the active engine + one previous and deletes older folders in
+`engine-feed/engine/`. Move 0.1.59 (the A/B reference) and every engine older than the active one that you want to keep out to
+`$STRATA/engine-feed-keep/` before step 4 and back after (on 2026-12-10 0.1.69 was not moved and got deleted).
+Before that 2026-11-26: 0.2.21.1 / engine 0.1.67 → 0.2.22 / engine 0.1.69 (Control 0.1.69, no path changes).
 Before that 2026-11-24: 0.2.20 / engine 0.1.66 → 0.2.21.1 / engine 0.1.67 (no path changes).
 Before that 2026-11-23: 0.2.19 / engine 0.1.65 → 0.2.20 / engine 0.1.66 (no path changes).
 Before that 2026-11-22: 0.2.15 / engine 0.1.60 → 0.2.19 / engine 0.1.65.
@@ -9,7 +15,7 @@ Before that 2026-11-22: 0.2.15 / engine 0.1.60 → 0.2.19 / engine 0.1.65.
 ## Why this is needed
 
 - llama-swap (`configs/llmserver.yaml`) runs
-  `$STRATA/.venv/bin/python $STRATA/terminal/strata.py serve --profile /home/kevin/Strata-data/qwenflash-st-150k.json`.
+  `$STRATA/terminal/.venv/bin/python $STRATA/terminal/strata.py serve --profile /home/kevin/Strata-data/qwenflash-st-150k.json`.
   The llama-swap config has **no engine version in it**, but it does name the path to `strata.py`
   (see "Paths that moved" below).
 - The **profile** pins the engine by full path, including the version, in two places:
@@ -57,7 +63,7 @@ OLD=0.1.64        # what the profile uses now (see step 1)
 NEW=0.1.65        # newest folder in engine-feed/engine after step 4
 PROFILE=/home/kevin/Strata-data/qwenflash-st-150k.json
 STRATA=/home/kevin/Strata
-PY="$STRATA/.venv/bin/python $STRATA/terminal/strata.py"
+PY="$STRATA/terminal/.venv/bin/python $STRATA/terminal/strata.py"
 export STRATA_COMPONENTS_DIR=$STRATA/engine-feed    # same as llama-swap sets
 ```
 
