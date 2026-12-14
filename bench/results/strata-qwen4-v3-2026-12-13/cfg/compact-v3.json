@@ -1,0 +1,57 @@
+{
+  "exe": "component:strata-q4-lite/strata-q4-lite",
+  "args": [
+    "--model",
+    "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata",
+    "--ple-gguf",
+    "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx",
+    "262144",
+    "--kv",
+    "int8"
+  ],
+  "cwd": "C:\\development\\ai\\Strata\\terminal",
+  "tokenizer": "C:\\development\\ai\\Strata-data\\packs\\qwen4-35b-a3b-compact\\tokenizer",
+  "model_name": "qwen4-35b-a3b-compact",
+  "arch": "qwen4exp_q4_lite",
+  "log": "C:\\development\\ai\\llm-stuff\\bench\\results\\strata-qwen4-v3-2026-12-13\\cfg\\engine-compact-v3.log",
+  "lib_dirs": [],
+  "port": 8090,
+  "drafting": "off",
+  "effort": "high",
+  "thinking": "on",
+  "ui_thinking_written": "on",
+  "qwen4_mtp": "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-MTP.strata",
+  "qwen4_mtp_mode": "auto",
+  "gpu": 0,
+  "gpus_asked": true,
+  "shape_title": "Qwen Qwen4-35B-A3B",
+  "args_written": [
+    "--model",
+    "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata",
+    "--ple-gguf",
+    "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx",
+    "262144",
+    "--kv",
+    "int8"
+  ],
+  "state_epoch": 1,
+  "host": "127.0.0.1",
+  "open_browser": false,
+  "ui_effort_base": {
+    "effort": "high",
+    "thinking": "on",
+    "ui_thinking_written": "on"
+  },
+  "args_derived": [
+    "--model",
+    "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Compact.strata",
+    "--ple-gguf",
+    "C:\\development\\ai\\Strata-data\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx",
+    "262144",
+    "--kv",
+    "int8"
+  ]
+}

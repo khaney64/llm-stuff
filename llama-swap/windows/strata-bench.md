@@ -107,6 +107,42 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-12-13: 0.2.30 / Qwen4 `.strata` v3 (Balanced, Compact) against the UD-IQ4_XS GGUF, engine q4_lite 0.1.79
+
+Folder: `bench\results\strata-qwen4-v3-2026-12-13\`, made with the new `strata-bench-configs.ps1` (like `strata-bench-ab.ps1`,
+but it compares run configs, so different models). 0.2.30 changed only the Qwen4 engine (0.1.75.1 -> 0.1.79) and brought v3
+files of Compact (15.3 GB) and Balanced (24.9 GB). No v2 file was ever on this PC, so v3 is compared with the GGUF that
+llama-swap serves, not with v2. All at 256K, int8 KV, pictures off, 2 warm-ups, 3 runs per test, 23:19-23:39. llama-swap
+had been stopped 16 minutes before.
+
+| Metric (fwd / rev) | GGUF, 0.1.75.1 | GGUF, 0.1.79 | Balanced v3 + MTP | Balanced v3 as installed (no MTP) | Compact v3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| chat decode tok/s | 218.6 / 212.0 | 215.7 / 210.6 | 140.4 / 145.9 | 105.8 / 112.5 | 146.4 / 138.6 |
+| agent decode tok/s | 221.0 / 220.7 | 222.8 / 215.8 | 144.8 / 139.0 | 112.5 / 111.3 | 152.7 / 141.1 |
+| 4K prompt tok/s | 4213 / 4179 | 4271 / 4260 | 2876 / 2855 | 2902 / 2909 | 2923 / 2926 |
+| 16K prompt tok/s | 4655 / 4631 | 4715 / 4696 | 3200 / 3199 | 3263 / 3225 | 2771 / 2771 |
+| 32K prompt tok/s | 4626 / 4566 | 4682 / 4642 | 3197 / 3191 | 3236 / 3229 | 2699 / 2705 |
+| 32K first token (s) | 6.98 / 7.04 | 6.90 / 6.94 | 10.05 / 10.09 | 9.94 / 9.97 | 11.91 / 11.89 |
+| agent turn first token (s) | 0.79 / 0.80 | 0.77 / 0.78 | 1.15 / 1.10 | 1.10 / 1.08 | 1.08 / 1.10 |
+
+Result: **the GGUF is clearly faster than both v3 builds here, in both orders.** Balanced v3 with MTP decodes about a third
+slower and reads prompts about a third slower. Compact v3 decodes about a third slower and reads 16K-32K prompts 41-42% slower.
+The engine update itself (GGUF, 0.1.75.1 -> 0.1.79) is +1-2% on prompts in both orders and unchanged in decode.
+
+- Balanced v3 does not fit the card at 256K, so Strata chose its new main route (`strata.exe`, experts that do not fit in RAM):
+  8,247 of 10,240 expert slots on the card with MTP, 8,479 without. The GGUF and Compact v3 keep all 10,240 on the card.
+- Compact v3 runs on the other program (`strata-q4-lite.exe`, prefill chunk 1024). Its main route
+  (`STRATA_QWEN4_ON_MAIN=1`) was not tested.
+- Both v3 builds were set up with the larger PLE table (Q8_0, 21.8 GB); the GGUF uses its own 11.5 GB one. Not separated.
+- Balanced was installed without its MTP drafter, see "Qwen4 v3" in `strata-update.md`. MTP is worth +25-33% decode.
+
+Standard benchmark after it (`standard-*`, thinking on, model files not hashed, so "nonconforming"): decode at prompt-16k
+198.8 (GGUF) / 134.7 (Balanced + MTP) / 134.7 (Compact) tok/s. Sanity 11/12, 10/12, 11/12. Every miss (I2; I2, I3; R4) has the
+right values inside a ```` ```json ```` fence. **This does not measure quality:** v3 is made with quantization-aware training and
+could answer better than IQ4_XS; nothing here tested that.
+
+Kept: `qwen4-35b-st` stays on the GGUF, now on engine 0.1.79. The v3 files stay in `Strata-data\models\qwen4-35b-a3b\`.
+
 ### 2026-12-06: 0.2.28 / Qwen4 engine q4_lite 0.1.75.1 (from 0.1.74)
 
 Folder: `bench\results\strata-ab-2026-12-06-qwen4\`. The first Qwen4 A/B. The update changed only the Qwen4 engine

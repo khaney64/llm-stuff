@@ -1,0 +1,28 @@
+[strata] 2026-12-13 23:42:21 engine started: <strata>\engine-feed\shapes\q4_lite\engine\0.1.79-windows-x86_64-cuda-cuda13\strata-q4-lite.exe --serve --model C:\development\ai\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-Compact.strata --ple-gguf C:\development\ai\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-PLE-Q8_0.gguf --max-ctx 262144 --kv int8 --mtp C:\development\ai\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-MTP.strata --spec 2
+strata-q4-lite: note: VRAM reserve 1000 -> 1825 MiB for the MTP drafter (prefill chunk 1024, context 262144, 1 slot)
+model Qwen4-35B-A3B-Compact tier compact format strata_v1.2 geometry q4_lite, 894 trunk tensors
+PLE table Q8_0: 160003086 rows
+q4lite: mixers state arena 732.7 MiB for 1 slot(s)
+q4lite tier: slab size classes (bytes: on the card / all): 868352: 1536 / 1536; 999424: 3808 / 3808; 1261568: 2016 / 2016; 1392640: 1408 / 1408; 1654784: 768 / 768; 1785856: 704 / 704;
+q4lite tier: 11608 of 11608 MiB of experts on the card (100.0 % of the experts), the rest in pinned RAM; floor 1825 MiB, 4.7 s
+experts: 10240 in VRAM (11.34 GiB), 0 in pinned host memory (0.00 GiB), ranked by STRP profile; card free before 18.57 GiB (elastic)
+kv: 0.12 of 2.58 GiB mapped under 40 pools (virtual, grows with the context)
+tier: 5804 of 5804 chunks of experts on the card (100.0 % of the experts), 0 chunks given to the KV, 0 taken back
+q4lite: trunk 2.77 GiB, experts 11.34 GiB, 40 layers, load 1.0 s, packed S8 copies 1.44 GiB
+PLE table: locked in RAM (20.3 GiB; RAM budget 93.8 GiB, experts pinned 2.5 GiB)
+MTP: weights 203.4 MiB (fp32), experts 254 MiB, scratch + KV 821 MiB, load 0.5 s
+q4lite elastic: KV grows to 9216 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 13312 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 16386 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 9216 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 13312 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 16387 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 9216 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 13312 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 16386 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 9216 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 13312 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 16386 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 9216 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 13312 cells (20 chunks from free card memory, 0 taken from the experts)
+q4lite elastic: KV grows to 16386 cells (20 chunks from free card memory, 0 taken from the experts)

@@ -1,0 +1,6 @@
+[strata] loading the experts into RAM (about 4 GB) and locking part of them for the GPU.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] filling the GPU's expert cache (8479 experts, 17.08 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8090/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 262144 tokens)

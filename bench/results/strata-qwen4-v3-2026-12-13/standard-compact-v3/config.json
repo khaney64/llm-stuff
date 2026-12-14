@@ -1,0 +1,24 @@
+{
+  "engine_options": {
+    "--model": "Qwen4-35B-A3B-Compact.strata",
+    "--ple-gguf": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx": "262144",
+    "--kv": "int8",
+    "--mtp": "Qwen4-35B-A3B-MTP.strata",
+    "--spec": "2"
+  },
+  "other_engine_options": {
+    "--model": "Qwen4-35B-A3B-Compact.strata",
+    "--ple-gguf": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx": "262144"
+  },
+  "server_defaults": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "n_predict": -1
+  },
+  "total_slots": 1,
+  "context": 262144,
+  "source": "effective engine arguments of the profile"
+}

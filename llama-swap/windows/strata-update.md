@@ -271,6 +271,22 @@ and SHA-256, so nothing was downloaded but the engine.
   Then one request to `qwen4-35b-st`, and in `Strata-data\qwen4-35b-st.engine.log` a `strata mtp: draft layer loaded`
   line. Then a request to `qwenflash-st` again.
 
+### Qwen4 v3 (`.strata` Balanced and Compact, installed 2026-12-13 on 0.2.30, not served)
+
+On 0.2.30 step 3 said `Engine for q4_lite updated from 0.1.75.1 to 0.1.79.` and test-started it; the other engines stayed at
+0.1.73, so step 4 was skipped. The release also has v3 files of Strata's own builds. They are in
+`Strata-data\models\qwen4-35b-a3b\` (about 69 GB with the PLE table, the picture reader and the converted Balanced files) and
+were slower than the GGUF here (`strata-bench.md`, 2026-12-13), so llama-swap does not use them.
+
+- **Set up with** (llama-swap stopped, `$env:STRATA_COMPONENTS_DIR = $Feed`):
+  `strata.py launch --family qwen4-35b-a3b --model balanced --context 256k --vision off --parallel 1 --access local --port 8090 --tune skip --yes --no-tui`,
+  then `strata launch --stop`. The run config is `%LOCALAPPDATA%\Strata\launch\balanced-256k.json` (`compact-256k.json`).
+- **Balanced was installed without its MTP drafter**, with no warning, and `launch --mtp on` afterwards said "already installed
+  with these choices" and still left it out. Check the config for `qwen4_mtp`. What fixed it: run
+  `tools\qwen4_mtp_strata_rt.py --strata <models>\Qwen4-35B-A3B-MTP.strata --out <models>\main\balanced\mtp\rt`, then add
+  `"qwen4_mtp": "<that rt folder>"`, `"qwen4_mtp_mode": "on"`, `"qwen4_mtp_spec": 2`. A ready config:
+  `bench\results\strata-qwen4-v3-2026-12-13\src\balanced-v3-mtp.json`.
+
 ## Going back
 
 ```powershell

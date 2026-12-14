@@ -1,0 +1,34 @@
+{
+  "engine_options": {
+    "--pack": "pack",
+    "--native": "Balanced.gguf",
+    "--native-dense-gguf": "Balanced.gguf",
+    "--ple-gguf": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--expert-profile": "profile.bin",
+    "--ple-io": "direct",
+    "--expert-cache": "auto",
+    "--kv-grow": true,
+    "--prefill": "4096",
+    "--kv": "int8",
+    "--max-context": "262144",
+    "--mtp": "rt",
+    "--spec": "2"
+  },
+  "other_engine_options": {
+    "--pack": "pack",
+    "--native": "Balanced.gguf",
+    "--native-dense-gguf": "Balanced.gguf",
+    "--ple-gguf": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--ple-io": "direct",
+    "--max-context": "262144"
+  },
+  "server_defaults": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "n_predict": -1
+  },
+  "total_slots": 1,
+  "context": 262144,
+  "source": "effective engine arguments of the profile"
+}

@@ -1,0 +1,64 @@
+Starting balanced-v3.json on port 8090 (loading takes 1-3 minutes; the PC may be slow meanwhile) ...
+  still loading (2 s) ...
+Running the suite (about 3-10 minutes) ...
+warming up (not measured) ...
+  calibrated: about 1.08 tokens per word
+chat: 3 short questions x 3 runs, up to 100 new tokens
+  run 1 q1: decode 103.2 tok/s, first token 0.253 s, 100 tokens
+  run 1 q2: decode 107.8 tok/s, first token 0.25 s, 100 tokens
+  run 1 q3: decode 109.1 tok/s, first token 0.265 s, 100 tokens
+  run 2 q1: decode 114.1 tok/s, first token 0.253 s, 100 tokens
+  run 2 q2: decode 112.5 tok/s, first token 0.233 s, 100 tokens
+  run 2 q3: decode 113.4 tok/s, first token 0.222 s, 100 tokens
+  run 3 q1: decode 113.2 tok/s, first token 0.254 s, 100 tokens
+  run 3 q2: decode 112.1 tok/s, first token 0.226 s, 100 tokens
+  run 3 q3: decode 114.2 tok/s, first token 0.24 s, 100 tokens
+4K prompt: 3 fresh prompts of about 4096 tokens, 24 new tokens
+  run 1: 4020 tokens, prompt 2844.6 tok/s (0 reused), first token 1.444 s
+  run 2: 4020 tokens, prompt 2908.8 tok/s (0 reused), first token 1.413 s
+  run 3: 4020 tokens, prompt 2925.6 tok/s (0 reused), first token 1.402 s
+16K prompt: 3 fresh prompts of about 16384 tokens, 24 new tokens
+  run 1: 16058 tokens, prompt 3256.0 tok/s (0 reused), first token 4.954 s
+  run 2: 16058 tokens, prompt 3219.8 tok/s (0 reused), first token 5.032 s
+  run 3: 16058 tokens, prompt 3225.0 tok/s (0 reused), first token 5.017 s
+agent: a session of 6 turns with four tools, x 3 runs (corpus: repo_docs)
+  run 1 turn 0: prompt 546, reused 0, read 546, first token 0.462 s
+  run 1 turn 1: prompt 5686, reused 557, read 5129, first token 1.928 s
+  run 1 turn 2: prompt 7213, reused 5743, read 1470, first token 0.696 s
+  run 1 turn 3: prompt 10506, reused 7275, read 3231, first token 1.262 s
+  run 1 turn 4: prompt 12625, reused 10557, read 2068, first token 0.905 s
+  run 1 turn 5: prompt 15597, reused 12671, read 2926, first token 1.114 s
+  run 2 turn 0: prompt 546, reused 0, read 546, first token 0.504 s
+  run 2 turn 1: prompt 5688, reused 559, read 5129, first token 1.852 s
+  run 2 turn 2: prompt 7217, reused 5747, read 1470, first token 0.663 s
+  run 2 turn 3: prompt 10511, reused 7280, read 3231, first token 1.184 s
+  run 2 turn 4: prompt 12633, reused 10565, read 2068, first token 0.829 s
+  run 2 turn 5: prompt 15609, reused 12683, read 2926, first token 1.078 s
+  run 3 turn 0: prompt 546, reused 0, read 546, first token 0.505 s
+  run 3 turn 1: prompt 5688, reused 559, read 5129, first token 1.887 s
+  run 3 turn 2: prompt 7213, reused 5743, read 1470, first token 0.635 s
+  run 3 turn 3: prompt 10504, reused 7273, read 3231, first token 1.183 s
+  run 3 turn 4: prompt 12626, reused 10558, read 2068, first token 0.844 s
+  run 3 turn 5: prompt 15598, reused 12672, read 2926, first token 1.068 s
+32K prompt: 3 fresh prompts of about 32768 tokens, 24 new tokens
+  run 1: 32049 tokens, prompt 3228.8 tok/s (0 reused), first token 9.956 s
+  run 2: 32049 tokens, prompt 3228.6 tok/s (0 reused), first token 9.968 s
+  run 3: 32049 tokens, prompt 3225.8 tok/s (0 reused), first token 9.976 s
+
+Results (median, range over the runs):
+  chat decode tok/s                    112.50   (103.20 - 114.20, n=9)
+  chat first token (s)                   0.25   (0.22 - 0.27, n=9)
+  4K prompt tok/s                     2908.80   (2844.60 - 2925.60, n=3)
+  4K first token (s)                     1.41   (1.40 - 1.44, n=3)
+  16K prompt tok/s                    3225.00   (3219.80 - 3256.00, n=3)
+  16K first token (s)                    5.02   (4.95 - 5.03, n=3)
+  32K prompt tok/s                    3228.60   (3225.80 - 3228.80, n=3)
+  32K first token (s)                    9.97   (9.96 - 9.98, n=3)
+  agent cache hit %                     71.29   (71.29 - 71.30, n=3)
+  agent re-read tokens/session           5.00   (5.00 - 5.00, n=3)
+  agent turn first token (s)             1.08   (0.64 - 1.93, n=15)
+  agent decode tok/s                   111.30   (98.60 - 120.80, n=15)
+
+Report: C:\development\ai\llm-stuff\bench\results\strata-qwen4-v3-2026-12-13\runs\rev-balanced-v3\2026-12-13-community-rtx-3090-qwen4-35b-a3b-balanced-q8-0\README.md
+Share it: open a pull request that adds the folder C:\development\ai\llm-stuff\bench\results\strata-qwen4-v3-2026-12-13\runs\rev-balanced-v3\2026-12-13-community-rtx-3090-qwen4-35b-a3b-balanced-q8-0 (see docs/COMMUNITY_BENCHMARKS.md), or paste README.md into a GitHub issue. Home folders, user and host names and IP addresses are already replaced; read it once before you share it.
+For results other people can compare with, run the standard benchmark: strata bench run (docs/BENCHMARK_PROTOCOL.md).

@@ -1,0 +1,110 @@
+[
+  {
+    "label": "warmup1",
+    "config": "gguf-0.1.75.1",
+    "start": "23:19:04",
+    "free_ram_gib": 79.2,
+    "free_commit_gib": 136.6,
+    "exit": 0,
+    "end": "23:20:33"
+  },
+  {
+    "label": "warmup2",
+    "config": "gguf-0.1.75.1",
+    "start": "23:20:33",
+    "free_ram_gib": 43.4,
+    "free_commit_gib": 95.6,
+    "exit": 0,
+    "end": "23:21:58"
+  },
+  {
+    "label": "fwd-gguf-0.1.75.1",
+    "config": "gguf-0.1.75.1",
+    "start": "23:21:58",
+    "free_ram_gib": 43.4,
+    "free_commit_gib": 95.6,
+    "exit": 0,
+    "end": "23:23:23"
+  },
+  {
+    "label": "fwd-gguf-0.1.79",
+    "config": "gguf-0.1.79",
+    "start": "23:23:24",
+    "free_ram_gib": 43.4,
+    "free_commit_gib": 95.7,
+    "exit": 0,
+    "end": "23:24:48"
+  },
+  {
+    "label": "fwd-balanced-v3",
+    "config": "balanced-v3",
+    "start": "23:24:49",
+    "free_ram_gib": 43.4,
+    "free_commit_gib": 95.7,
+    "exit": 0,
+    "end": "23:26:41"
+  },
+  {
+    "label": "fwd-balanced-v3-mtp",
+    "config": "balanced-v3-mtp",
+    "start": "23:26:41",
+    "free_ram_gib": 52.3,
+    "free_commit_gib": 117.7,
+    "exit": 0,
+    "end": "23:28:28"
+  },
+  {
+    "label": "fwd-compact-v3",
+    "config": "compact-v3",
+    "start": "23:28:28",
+    "free_ram_gib": 52.2,
+    "free_commit_gib": 117.9,
+    "exit": 0,
+    "end": "23:30:37"
+  },
+  {
+    "label": "rev-compact-v3",
+    "config": "compact-v3",
+    "start": "23:30:37",
+    "free_ram_gib": 55.2,
+    "free_commit_gib": 112.5,
+    "exit": 0,
+    "end": "23:32:46"
+  },
+  {
+    "label": "rev-balanced-v3-mtp",
+    "config": "balanced-v3-mtp",
+    "start": "23:32:47",
+    "free_ram_gib": 54.6,
+    "free_commit_gib": 104.8,
+    "exit": 0,
+    "end": "23:34:34"
+  },
+  {
+    "label": "rev-balanced-v3",
+    "config": "balanced-v3",
+    "start": "23:34:34",
+    "free_ram_gib": 51.9,
+    "free_commit_gib": 117.9,
+    "exit": 0,
+    "end": "23:36:24"
+  },
+  {
+    "label": "rev-gguf-0.1.79",
+    "config": "gguf-0.1.79",
+    "start": "23:36:24",
+    "free_ram_gib": 52.3,
+    "free_commit_gib": 120.8,
+    "exit": 0,
+    "end": "23:37:54"
+  },
+  {
+    "label": "rev-gguf-0.1.75.1",
+    "config": "gguf-0.1.75.1",
+    "start": "23:37:54",
+    "free_ram_gib": 43.2,
+    "free_commit_gib": 95.5,
+    "exit": 0,
+    "end": "23:39:21"
+  }
+]
