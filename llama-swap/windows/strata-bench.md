@@ -141,7 +141,7 @@ Standard benchmark after it (`standard-*`, thinking on, model files not hashed, 
 right values inside a ```` ```json ```` fence. **This does not measure quality:** v3 is made with quantization-aware training and
 could answer better than IQ4_XS; nothing here tested that.
 
-Kept: `qwen4-35b-st` stays on the GGUF, now on engine 0.1.79. The v3 files stay in `Strata-data\models\qwen4-35b-a3b\`.
+Kept: `qwen4-35b-st` stays on the GGUF, now on engine 0.1.79. The v3 files were deleted on 2026-12-14.
 
 ### 2026-12-06: 0.2.28 / Qwen4 engine q4_lite 0.1.75.1 (from 0.1.74)
 
