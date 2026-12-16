@@ -83,6 +83,9 @@ If `stop` throws `Port 8082 is owned by unexpected process <pid>:` (empty comman
 already gone, it caught the strata server while it was exiting after llama-swap was killed (seen on the 0.1.65
 update). Run `& $Manage stop` again.
 
+`stop` can also return while `strata.exe` is still giving its memory back (0.2.32 update: the process stayed about
+20 s with a working set under 1 MB, then exited by itself). Wait for it before step 3.
+
 ### 3. Download and test-start the new engine (into engine-feed)
 
 ```powershell
@@ -115,7 +118,7 @@ $NewDir = "$Feed\engine\$New-windows-x86_64-cuda-cuda13"
 Remove-Item -Recurse -Force "$Eng\.previous" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory "$Eng\.previous" | Out-Null
 Get-ChildItem $Eng -File | Move-Item -Destination "$Eng\.previous"
-Copy-Item "$NewDir\*" $Eng
+Copy-Item "$NewDir\*" $Eng -Recurse -Force     # -Force: the licenses\ folder is already there
 
 # setup treats terminal\engine as "ready-made" only when BUILD.json says so (the feed copy names the build script).
 # Python reads this file: write it without a BOM.
@@ -270,6 +273,13 @@ and SHA-256, so nothing was downloaded but the engine.
 
   Then one request to `qwen4-35b-st`, and in `Strata-data\qwen4-35b-st.engine.log` a `strata mtp: draft layer loaded`
   line. Then a request to `qwenflash-st` again.
+
+**0.2.32 (2026-12-15):** the release retires the standalone `strata-q4-lite` program on NVIDIA, and Qwen4 runs on the
+main `strata`. Nothing had to change here: the component is still called `strata-q4-lite`, its package holds
+`strata.exe`, and this GGUF already ran on that. The automatic move (`strata models move-to-main`) is for `.strata`
+tiers only. `strata update` now names this engine `Engine for Qwen4-35B-A3B` (was `q4_lite`). All three engines went to
+0.1.81 in one run of step 3. The log now says `1280 MiB reserved` although the config asks for 512; all 10,240 slots
+still fit.
 
 ### Qwen4 v3 (`.strata` Balanced and Compact, tested 2026-12-13 on 0.2.30, deleted 2026-12-14)
 
