@@ -192,3 +192,17 @@ Same method and config (`terminal/strata-iq3_s.json`), warm-up discarded. Result
 | agent decode tok/s | 48.1 / 45.8 | 48.0 / 48.5 | noise |
 
 No change. Both engines print the same `sm_89 (Ada): 17 speed switches on` line.
+
+## 2026-12-20: engine 0.1.84 vs 0.1.73 (Strata 0.2.35), with 0.1.59
+
+Same method and config (`terminal/strata-iq3_s.json`), warm-up discarded. Results: `bench/results/strata-ab-2026-12-20-llmserver/`.
+NVIDIA driver 580.196.07 (580.178.04 was loaded before the reboot on this day).
+
+| Metric (median) | 0.1.59 fwd / rev | 0.1.73 fwd / rev | 0.1.84 fwd / rev | 0.1.84 vs 0.1.73 |
+|---|---|---|---|---|
+| 4K prompt tok/s | 1620 / 1629 | 1949 / 1942 | 1923 / 1945 | noise (-1% / 0%) |
+| 16K prompt tok/s | 1740 / 1746 | 2201 / 2202 | 2209 / 2207 | 0% |
+| chat decode tok/s | 41.5 / 42.4 | 43.4 / 44.3 | 46.1 / 43.9 | noise |
+| agent decode tok/s | 45.7 / 45.1 | 45.7 / 47.3 | 47.6 / 50.7 | noise |
+
+No change. 0.1.73 and 0.1.84 print the same `sm_89 (Ada): 17 speed switches on` line; 0.1.59 prints none.

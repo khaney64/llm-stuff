@@ -1,7 +1,9 @@
 # Updating Strata (llama-swap setup)
 
 How to update the Strata checkout and engine so llama-swap runs the new version.
-Last done 2026-12-10: 0.2.24 / engine 0.1.72 → 0.2.29 / engine 0.1.73 (Control 0.1.78, no path changes).
+Last done 2026-12-20: 0.2.29 / engine 0.1.73 → 0.2.35 / engine 0.1.84 (Control 0.1.85, no path changes).
+Note: the 0.2.35 AGENTS.md says engine 0.1.85, but the feed's linux-x86_64-cuda-cuda13 engine is 0.1.84.
+Before that 2026-12-10: 0.2.24 / engine 0.1.72 → 0.2.29 / engine 0.1.73 (Control 0.1.78, no path changes).
 Note: the 0.2.29 AGENTS.md says engine 0.1.74, but the feed's linux-x86_64-cuda-cuda13 engine is 0.1.73.
 Before that 2026-12-03: 0.2.22 / engine 0.1.69 → 0.2.24 / engine 0.1.72 (Control 0.1.72, no path changes).
 From 0.2.24 `strata update` keeps only the active engine + one previous and deletes older folders in
@@ -80,6 +82,10 @@ The checkout has two remotes: `origin` = upstream (Niko1221/Strata), `fork` = kh
 Pull from `origin`.
 
 ### 2. Stop llama-swap
+
+First run `nvidia-smi`. If it says `Driver/library version mismatch`, an automatic system update replaced the
+NVIDIA driver and the old kernel module is still loaded. The running engine keeps working, but no new one can
+start. Reboot before you go on (happened 2026-12-20; llama-swap starts again by itself after the reboot).
 
 ```sh
 /home/kevin/llm-stuff/llama-swap/linux/manage.sh stop     # also stops llama-proxy
