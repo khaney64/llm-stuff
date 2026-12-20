@@ -146,6 +146,7 @@ If `Move-Item` fails with "being used by another process", an engine is still ru
 - `--plan`: read the `"notes"` (inside the top-level `"plan"` object). These two are normal for this profile:
   `drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.7)` and
   `drafting: draft vocabulary: draft_vocab.bin (the default)`. Anything else, read before starting.
+  On 0.2.35 the first one reads `Drafting: DFlash2 (the MTP drafter isn't downloaded yet)`. It means the same here.
 
 Check that the new engine still accepts every flag in the profile. Some flags are not in `--help`
 (`--pcie-frac`, `--adapt-decay`, `--vram-reserve-mib`), so search the binary itself:
@@ -280,6 +281,14 @@ main `strata`. Nothing had to change here: the component is still called `strata
 tiers only. `strata update` now names this engine `Engine for Qwen4-35B-A3B` (was `q4_lite`). All three engines went to
 0.1.81 in one run of step 3. The log now says `1280 MiB reserved` although the config asks for 512; all 10,240 slots
 still fit.
+
+**0.2.35 (2026-12-20, from 0.2.32):** step 3 took all engines in one run: Flash-Next and Qwen4 0.1.81 -> 0.1.84, Inkling
+0.1.81 -> 0.1.83 (the newest for each; 0.2.35 itself has new Qwen4 engines for AMD and the Mac only). The release notes say to run
+`strata update` twice: that is for an installed Control. With this checkout and `--no-control`, once is enough.
+`serve --plan` now has one note for this model, about the 1280 MiB kept free for Windows. It is expected.
+From 0.2.33 setup, `strata update` or a load can replace an unmodified flat `expert-profile-40x256.bin` with a calibrated
+one, which changes answers slightly (`STRATA_QWEN4_STRP_PROFILE=0` prevents it). It was not replaced here: the file was the
+same before the update and after the first load.
 
 ### Qwen4 v3 (`.strata` Balanced and Compact, tested 2026-12-13 on 0.2.30, deleted 2026-12-14)
 
