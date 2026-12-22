@@ -107,6 +107,40 @@ Still not checked: whether it happens every time without a settle. To check, run
 Newest first. Medians; `fwd`/`rev` are the forward and reverse series. Raw logs, `results.json` and per-run reports
 are in the folder named in each section.
 
+### 2026-12-21: 0.2.37 / Qwen4 engine q4_lite 0.1.89 (from 0.1.84)
+
+Folder: `bench\results\strata-ab-2026-12-21-qwen4\`. 0.2.37 changed only the Qwen4 engine. Config `qwen4-35b-st-base.json`:
+a copy of the live `Strata-data\qwen4-35b-st.json` (UD-IQ4_XS, 256K, int8 KV with 32K resident, MTP spec 3) with port 8090.
+Both engines read the same calibrated `expert-profile-40x256.bin` (the 0.2.37 load had replaced the flat one, see
+`strata-update.md`), so the engine is the only difference.
+
+**Run with `STRATA_COMPONENTS_DIR` set**, as llama-swap sets it. The 0.2.37 Control then adds `--lookup-max-t 12` and
+`STRATA_KQP_PARALLEL=1` to a single-chat start on a package whose `BUILD.json` has `verify_max_t` above 8 (0.1.89: 128;
+0.1.84: none). Without the variable those two are never added, so the A/B would not measure what llama-swap runs. The
+engine logs confirm it: 0.1.84 ran without both (as in its real 12-20 start), 0.1.89 with both, and the `0.1.89-nodef`
+variant (`STRATA_LOOKUP_MAX_T=0`, `STRATA_KQP_PARALLEL=0`) without. 15-minute settle, 2 warm-ups (0.1.84), 22:31-22:43,
+about 75 s per run. 10,240 expert slots in every start.
+
+| Metric (fwd / rev) | 0.1.84 | 0.1.89 | 0.1.89, lookup 12 + KQP off |
+| --- | ---: | ---: | ---: |
+| 4K prompt tok/s | 4548 / 4435 | 5226 / 5103 | 5107 / 5205 |
+| 4K first token (s) | 0.92 / 0.94 | 0.80 / 0.80 | 0.81 / 0.81 |
+| 16K prompt tok/s | 4921 / 4928 | 5894 / 5869 | 5880 / 5787 |
+| 16K first token (s) | 3.28 / 3.28 | 2.74 / 2.75 | 2.75 / 2.79 |
+| agent turn first token (s) | 0.73 / 0.75 | 0.65 / 0.67 | 0.66 / 0.66 |
+| chat decode tok/s | 234.2 / 216.4 | 236.4 / 229.2 | 232.2 / 225.8 |
+| agent decode tok/s | 224.1 / 232.1 | 231.0 / 238.4 | 228.5 / 228.5 |
+| chat first token (s) | 0.17 / 0.16 | 0.16 / 0.16 | 0.18 / 0.19 |
+
+- **Prompt reading: +15% at 4K, +19% at 16K** (means of fwd and rev), in both orders; first tokens 13-16% sooner, agent
+  turns ~10% sooner.
+- **Writing: no change that holds.** The decode ranges per run are wide (about 195-305 tok/s across the prompts), and
+  0.1.84's own fwd and rev differ by 8%.
+- **The new Control defaults (lookup 12 + KQP) give nothing measurable here.** 0.1.89 with them off reads prompts as
+  fast; the chat first token is 20-30 ms later without them, in both orders. The prompt gain is the engine's.
+
+Kept: `qwen4-35b-st` on 0.1.89 with the Control's defaults.
+
 ### 2026-12-13: 0.2.30 / Qwen4 `.strata` v3 (Balanced, Compact) against the UD-IQ4_XS GGUF, engine q4_lite 0.1.79
 
 Folder: `bench\results\strata-qwen4-v3-2026-12-13\`, made with the new `strata-bench-configs.ps1` (like `strata-bench-ab.ps1`,

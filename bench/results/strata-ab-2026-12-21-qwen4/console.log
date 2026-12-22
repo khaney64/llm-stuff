@@ -1,0 +1,41 @@
+settling 15 min
+=== warmup1 start 22:31:36 freeRAM=74GiB freeCommit=143.6GiB waited=7s
+=== warmup1 exit 0 22:32:55
+=== warmup2 start 22:33:07 freeRAM=72.7GiB freeCommit=142GiB waited=11s
+=== warmup2 exit 0 22:34:21
+=== fwd-0.1.84 start 22:34:32 freeRAM=73.2GiB freeCommit=143GiB waited=10s
+=== fwd-0.1.84 exit 0 22:35:50
+=== fwd-0.1.89 start 22:36:01 freeRAM=72.6GiB freeCommit=142.6GiB waited=10s
+=== fwd-0.1.89 exit 0 22:37:15
+=== fwd-0.1.89-nodef start 22:37:26 freeRAM=72.5GiB freeCommit=142.5GiB waited=10s
+=== fwd-0.1.89-nodef exit 0 22:38:40
+=== rev-0.1.89-nodef start 22:38:52 freeRAM=73.7GiB freeCommit=142.9GiB waited=10s
+=== rev-0.1.89-nodef exit 0 22:40:06
+=== rev-0.1.89 start 22:40:17 freeRAM=73.3GiB freeCommit=142.5GiB waited=10s
+=== rev-0.1.89 exit 0 22:41:31
+=== rev-0.1.84 start 22:41:43 freeRAM=73.1GiB freeCommit=142.6GiB waited=10s
+=== rev-0.1.84 exit 0 22:43:00
+
+# Strata engine A/B 2026-12-21
+
+Config: `C:\development\ai\llm-stuff\bench\results\strata-ab-2026-12-21-qwen4\qwen4-35b-st-base.json` (engine paths swapped per run). Medians over 3 runs per test, range in brackets.
+
+| Metric | warmup1 | warmup2 | fwd-0.1.84 | fwd-0.1.89 | fwd-0.1.89-nodef | rev-0.1.89-nodef | rev-0.1.89 | rev-0.1.84 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| chat decode tok/s | 229.90 (213.60-273.70) | 222.60 (208.20-288.10) | 234.20 (205.30-275.00) | 236.40 (205.00-292.50) | 232.20 (197.60-303.90) | 225.80 (204.00-298.00) | 229.20 (218.20-304.60) | 216.40 (194.50-295.80) |
+| chat first token (s) | 0.16 (0.15-0.17) | 0.16 (0.14-0.17) | 0.17 (0.14-0.18) | 0.16 (0.15-0.17) | 0.18 (0.17-0.20) | 0.19 (0.16-0.21) | 0.16 (0.15-0.17) | 0.16 (0.15-0.18) |
+| 4K prompt tok/s | 4536.70 (4481.60-4599.00) | 4515.80 (4509.30-4556.30) | 4547.50 (4456.80-4554.20) | 5225.50 (5047.70-5250.80) | 5106.70 (5003.10-5246.00) | 5205.20 (5071.30-5214.00) | 5102.80 (4955.00-5149.90) | 4435.10 (4328.20-4442.00) |
+| 4K first token (s) | 0.91 (0.90-0.93) | 0.92 (0.91-0.93) | 0.92 (0.91-0.94) | 0.80 (0.80-0.81) | 0.81 (0.79-0.81) | 0.81 (0.80-0.82) | 0.80 (0.80-0.82) | 0.94 (0.94-0.94) |
+| 16K prompt tok/s | 5005.00 (4980.30-5076.30) | 4985.30 (4977.40-5092.90) | 4921.40 (4847.70-5017.50) | 5893.50 (5862.10-6036.80) | 5880.30 (5860.40-5994.30) | 5786.50 (5744.60-5945.90) | 5869.20 (5861.20-5986.00) | 4927.90 (4919.90-5019.90) |
+| 16K first token (s) | 3.24 (3.20-3.25) | 3.24 (3.19-3.26) | 3.28 (3.22-3.34) | 2.74 (2.68-2.77) | 2.75 (2.69-2.76) | 2.79 (2.73-2.81) | 2.75 (2.71-2.78) | 3.28 (3.22-3.30) |
+| agent turn first token (s) | 0.74 (0.47-1.43) | 0.73 (0.46-1.43) | 0.73 (0.47-1.44) | 0.65 (0.44-1.24) | 0.66 (0.42-1.23) | 0.66 (0.44-1.25) | 0.67 (0.44-1.25) | 0.75 (0.47-1.46) |
+| agent decode tok/s | 225.20 (210.90-236.70) | 233.90 (205.50-263.30) | 224.10 (215.80-251.40) | 231.00 (211.50-248.80) | 228.50 (204.50-252.30) | 228.50 (210.80-252.40) | 238.40 (200.00-258.10) | 232.10 (214.30-249.90) |
+| start / free RAM GiB / free commit GiB | 22:31:36 / 74 / 143.6 | 22:33:07 / 72.7 / 142 | 22:34:32 / 73.2 / 143 | 22:36:01 / 72.6 / 142.6 | 22:37:26 / 72.5 / 142.5 | 22:38:52 / 73.7 / 142.9 | 22:40:17 / 73.3 / 142.5 | 22:41:43 / 73.1 / 142.6 |
+
+Engines:
+
+- `0.1.84`: `C:\development\ai\Strata\terminal\engine-feed\shapes\q4_lite\engine\0.1.84-windows-x86_64-cuda-cuda13`
+- `0.1.89`: `C:\development\ai\Strata\terminal\engine-feed\shapes\q4_lite\engine\0.1.89-windows-x86_64-cuda-cuda13`
+- `0.1.89-nodef`: `0.1.89` with STRATA_LOOKUP_MAX_T=0 STRATA_KQP_PARALLEL=0
+
+Results: C:\development\ai\llm-stuff\bench\results\strata-ab-2026-12-21-qwen4
