@@ -290,6 +290,19 @@ From 0.2.33 setup, `strata update` or a load can replace an unmodified flat `exp
 one, which changes answers slightly (`STRATA_QWEN4_STRP_PROFILE=0` prevents it). It was not replaced here: the file was the
 same before the update and after the first load.
 
+**0.2.37 (2026-12-21, from 0.2.35):** only the Qwen4 engine was new (0.1.84 -> 0.1.89); Flash-Next stayed 0.1.84 and Inkling
+0.1.83, so step 4 was skipped. `UPDATE.bat` said `inkling-2-mini-sq-20: refreshed to current defaults`: that is setup's own
+`terminal\strata-inkling-2-mini-sq-20.json`, not `Strata-data\inkling.json`, which did not change. `manage.ps1 stop` printed
+`ERROR: The process "<pid>" not found.` (a process that had already exited) and stopped everything.
+- **The Qwen4 expert order was replaced on the first load.** `expert-profile-40x256.bin` was the flat order (unchanged through
+  0.2.33-0.2.35). The serve start on 0.2.37 wrote a calibrated one 3 s before the engine started (same size, 40,361 bytes differ).
+  By the 0.2.33 notes: top-1 97.66 -> 97.73%, no steady speed gain on 24 GB cards, ~1.5% of top words differ. Kept. The flat file is
+  `expert-profile-40x256.bin.flat-20261221` next to it; copying it back (with `STRATA_QWEN4_STRP_PROFILE=0` set for llama-swap)
+  should restore the old order, but that was not tried.
+- New `serve --plan` note for Qwen4: lookup windows of up to 12 tokens with the KQP switches on (`STRATA_KQP_PARALLEL=1 active ...
+  exact mode` in the log; `STRATA_LOOKUP_MAX_T=0` or `STRATA_KQP_PARALLEL=0` turns it off). The log now lists 31 sm_86 speed
+  switches (19 on 0.1.84). Expert cache still 10,240 slots.
+
 ### Qwen4 v3 (`.strata` Balanced and Compact, tested 2026-12-13 on 0.2.30, deleted 2026-12-14)
 
 On 0.2.30 step 3 said `Engine for q4_lite updated from 0.1.75.1 to 0.1.79.` and test-started it; the other engines stayed at
