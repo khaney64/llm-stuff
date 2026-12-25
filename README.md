@@ -26,6 +26,7 @@ first thing to know when something looks wrong.
 | `ubuntu-setup.md` | Linux host setup |
 | `llama-swap/ARCHITECTURE.md` | How the three tiers fit together across all hosts |
 | `kv-cache-tracking.md` | KV cache metrics and what they mean |
+| `3d-model-tests/README.md` | 3D-printing test: four local and two cloud models scored on nine tasks |
 | `upgrade-research-grafana-influxdb.md` | Grafana/InfluxDB upgrade notes |
 
 ## Debug Proxy (`proxy.js`)

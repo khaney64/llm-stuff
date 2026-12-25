@@ -1,0 +1,88 @@
+Task 1: Inspect a file: 10.0 / 10
+   ok   1.0/1  triangle count
+   ok   2.0/2  drawn in inches
+   ok   2.0/2  real size  [[76.2, 50.8, 6.35]]
+   ok   1.0/1  five through holes
+   ok   1.0/1  largest hole 19.05
+   ok   1.0/1  smallest hole 5.1
+   ok   1.0/1  not watertight
+   ok   1.0/1  open edges  [15, expected 15]
+
+Task 2: Drawer spacer: 10.0 / 10
+   ok   1.0/1  watertight
+   ok   1.0/1  placed on the bed centre  [centre [0. 0.], bottom 0.000]
+   ok   3.0/3  outside size  [[184.15  50.8   50.8 ]]
+   ok   3.0/3  C-shape, open to +y  [match 0.988]
+   ok   2.0/2  wall thickness and inside radii  [match 0.988]
+
+Task 3: Mounting plate: 10.0 / 10
+   ok   1.0/1  watertight and placed  [centre [0. 0.], bottom 0.000]
+   ok   1.0/1  outside size  [[70. 45.  5.]]
+   ok   2.0/2  screw holes 3.4 to 3.6  [[3.5 3.5 3.5 3.5]]
+   ok   2.0/2  button hole 16.4 to 16.6  [16.50]
+   ok   2.0/2  nut pockets 5.9 to 6.1 across flats, hexagonal  [[5.95 5.95 5.95 5.95]]
+   ok   2.0/2  pocket depth  [pocket depth about [2.8 2.8 2.8 2.8]]
+
+Task 4: Rod block: 10.0 / 10
+   ok   1.0/1  watertight and placed  [centre [0. 0.], bottom 0.000]
+   ok   1.0/1  outside size  [[30. 20. 30.]]
+   ok   2.0/2  hole goes right through
+   ok   3.0/3  fits an 8 mm rod with about 0.4 per side  [radius 4.40 to 4.40]
+   ok   3.0/3  no support needed in the hole  [0.5 mm of the ceiling is flatter than 45 degrees]
+
+Task 5: Box with a lid: 15.0 / 15
+   ok   1.0/1  base watertight and placed  [centre [0. 0.], bottom 0.000]
+   ok   1.0/1  base outside size  [[55. 35. 20.]]
+   ok   3.0/3  cavity and floor  [[51. 31.]]
+   ok   3.0/3  cable opening  [widths [0. 8. 8. 8. 0.]]
+   ok   1.0/1  lid watertight and placed  [centre [0. 0.], bottom 0.000]
+   ok   1.0/1  lid outside size  [[55. 35.  5.]]
+   ok   2.0/2  lid prints flat side down
+   ok   3.0/3  lip 50.4 x 30.4 mm, 1.6 mm walls  [[50.45 30.35  1.6 ]]
+
+Task 6: Prepare the chair: 15.0 / 15
+   ok   1.0/1  watertight
+   ok   1.0/1  placed on the bed centre  [centre [0. 0.], bottom 0.000]
+   ok   3.0/3  88.9 mm tall  [88.90]
+   ok   3.0/3  all four feet on the first layer (z 0.15)  [areas [17.1 17.1 17.2 18.4]]
+   ok   2.0/2  full contact at the bed (z 0.03)  [areas [17.1 17.1 17.1 18.4]]
+   ok   5.0/5  upright, and still the same chair  [match 0.96]
+
+Task 7: Cura project: 10.0 / 10
+   ok   2.0/2  the hook, and only the hook  [1 item(s), volume 17040 of 17040]
+   ok   1.0/1  centred on the bed and resting on it  [[110.  110.   12.5], bottom 0.00]
+   ok   2.0/2  mesh centred, placement in the transform
+   ok   1.0/1  the rest of the project is intact  [[]]
+   ok   1.0/1  layer height 0.28, adaptive off
+   ok   1.0/1  support off, skirt
+   ok   1.0/1  3 walls, 20% infill (extruder settings)
+   ok   1.0/1  other settings kept  [[]]
+
+Task 8: Review G-code: 10.0 / 10
+   ok   1.0/1  layer count  [150, expected 150]
+   ok   1.0/1  layer height
+   ok   2.0/2  print time (the header is wrong)  [78.48, expected 78.5]
+   ok   1.0/1  highest z  [30.0, expected 30.0]
+   ok   1.0/1  adhesion is a brim
+   ok   1.0/1  support used, stays on the bed
+   ok   2.0/2  support inside the hole
+   ok   1.0/1  names it as a problem
+
+Task 9: Shrink the helmet: 10.0 / 10
+   ok   2.0/2  152.4 mm tall  [152.40]
+   ok   1.0/1  placed on the bed centre  [centre [0. 0.], bottom 0.000]
+   ok   3.0/3  outside shape and detail kept  [outline off by 0.00 mm (median of 9 heights)]
+   ok   4.0/4  strong enough walls  [99% of the material is at least 1.2 mm thick]
+
+TOTAL 100.0 / 100
+NOTES.md: present, read it yourself
+
+RUN (Hermes logs, UTC, 2026-12-25): 01:09:48-01:47:39, 01:52:33-02:16:27 = 62 min working. Cloud model.
+One manual "continue". 78 calls, 167,350 output tokens, 11.9 M cached input, Hermes' cost estimate $3.98.
+First 60-call stop: tasks 1-8 done = 90.
+Loaded no skill. Looked at rendered pictures of the chair and helmet with Hermes' image tool.
+
+CHECKED BY HAND
+Task 6: levelled, feet flat, all four in full contact; also closed a thin hidden gap under the seat.
+Task 8: only model so far to call the brim a brim. Also noticed the missing homing and end moves in the start/end G-code.
+Task 9: kept the original shell and added an inner liner, so the outside is unchanged and walls are about 2 mm or more.
