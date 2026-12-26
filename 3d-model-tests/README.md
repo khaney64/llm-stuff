@@ -259,5 +259,11 @@ waiting for a person is left out. So are the calls Hermes makes after a run to s
 - **The answers are now public.** This page and `results/` give them away, so a model with web access could find them.
   Change the tasks before reusing the test.
 
-The input files aren't included. The helmet is someone else's model. The chair is my own, generated from an image with
-Tripo3D; `TEST.md` calls it a downloaded model because that's how it was presented to the models.
+The four input files made for this test are in [`inputs/`](inputs). The other two come from other people's work, so they
+aren't included:
+
+- **Helmet:** [Penitent Helmet Blasphemous](https://makerworld.com/en/models/2857689-penitent-helmet-blasphemous) by
+  Roxas_driver on MakerWorld. Download it from there.
+- **Chair:** I generated the model with Tripo3D from a photo of IKEA's
+  [PS 2026 chair](https://www.ikea.com/us/en/p/ikea-ps-2026-chair-bright-blue-knaebaeck-bright-blue-90617965/).
+  `TEST.md` calls it a downloaded model because that's how it was presented to the models.
