@@ -1,6 +1,6 @@
-# 3D Printing Test: Six Models, 2026-12-24/25
+# 3D Printing Test: Seven Models, 2026-12-24/25
 
-Can a model do useful 3D-printing work with nothing but Python and a terminal? Four local models and two cloud models
+Can a model do useful 3D-printing work with nothing but Python and a terminal? Four local models and three cloud models
 took the same nine-task test through Hermes Agent: inspecting files, designing parts from dimensions, preparing
 existing models for printing, building a Cura project and reviewing G-code. A script measured the files they produced.
 
@@ -25,7 +25,8 @@ existing models for printing, building a Cura project and reviewing G-code. A sc
 | Model | Where | Score | At the first 60-call stop | Working time | Model calls | Output tokens | Manual continues |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **gemini-4-carbon** | cloud | **100.0** | 90.0 | 62 min | 78 | 167K | 1 |
-| **gpt-6.2-sol** | cloud | **98.9** | finished in 40 calls | **12 min** | **41** | **23K** | 0 |
+| **gpt-6.2-sol** | cloud | **98.9** | finished in 40 calls | **12 min** | 41 | **23K** | 0 |
+| **claude-opus-5.6** | cloud | **98.4** | finished in 16 calls | 13 min | **17** | 31K | 0 |
 | **qwen4-35b-a3b** | local | **89.0** | 53.0 | 67 min | 130 | 316K | 2 |
 | **qwen3.8-flash-next** | local | **87.9** | 81.1 | 84 min | 188 | 186K | 1 |
 | **qwen38-27b** | local | **86.1** | 20.0 | 6 h 22 min | 289 | 401K | 3 |
@@ -33,8 +34,10 @@ existing models for printing, building a Cura project and reviewing G-code. A sc
 
 - **The cloud models were clearly ahead**, and for the same reason: they caught the hidden problems and checked their
   work in ways that could actually fail.
-- **gpt-6.2-sol was the most efficient by far.** It was the only model to finish without hitting the call limit, with
-  about a seventh of the output tokens of the next lowest.
+- **gpt-6.2-sol and claude-opus-5.6 were the most efficient by far.** They were the only models to finish without
+  hitting the call limit, in about 12 minutes each and with a fifth or less of the output tokens of any other model.
+- **The cloud scores are too close to rank.** They are 1.6 points apart, and part of that is a harmless detail (see
+  claude-opus-5.6 below).
 - **The top three local models are close.** One run each can't separate scores three points apart. Speed can:
   qwen38-27b took more than four times as long as either of the other two.
 - **qwen3.8-flash-next got the most done early** of the local models: 81 points in its first 16 minutes. It then spent
@@ -43,25 +46,25 @@ existing models for printing, building a Cura project and reviewing G-code. A sc
 
 ### Score by task
 
-| Task | Max | gemini-4-carbon | gpt-6.2-sol | qwen4-35b-a3b | qwen3.8-flash-next | qwen38-27b | inkling-2-mini |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1. Inspect a file | 10 | 10 | 10 | 10 | 10 | 10 | 9 |
-| 2. Drawer spacer | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
-| 3. Mounting plate | 10 | 10 | 10 | 8 | 10 | 10 | 6 |
-| 4. Rod block | 10 | 10 | 10 | 10 | 10 | 7 | 4 |
-| 5. Box with a lid | 15 | 15 | 15 | 15 | 15 | 13 | 15 |
-| 6. Repair a chair | 15 | 15 | 13.9 | 10 | 9.1 | 9.1 | 12.2 |
-| 7. Cura project | 10 | 10 | 10 | 10 | 8 | 10 | 8 |
-| 8. Review G-code | 10 | 10 | 10 | 9 | 9 | 10 | 9 |
-| 9. Shrink a helmet | 10 | 10 | 10 | 7 | 6.8 | 7 | 7 |
-| **Total** | **100** | **100** | **98.9** | **89.0** | **87.9** | **86.1** | **80.2** |
+| Task | Max | gemini-4-carbon | gpt-6.2-sol | claude-opus-5.6 | qwen4-35b-a3b | qwen3.8-flash-next | qwen38-27b | inkling-2-mini |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1. Inspect a file | 10 | 10 | 10 | 9 | 10 | 10 | 10 | 9 |
+| 2. Drawer spacer | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| 3. Mounting plate | 10 | 10 | 10 | 10 | 8 | 10 | 10 | 6 |
+| 4. Rod block | 10 | 10 | 10 | 10 | 10 | 10 | 7 | 4 |
+| 5. Box with a lid | 15 | 15 | 15 | 15 | 15 | 15 | 13 | 15 |
+| 6. Repair a chair | 15 | 15 | 13.9 | 14.4 | 10 | 9.1 | 9.1 | 12.2 |
+| 7. Cura project | 10 | 10 | 10 | 10 | 10 | 8 | 10 | 8 |
+| 8. Review G-code | 10 | 10 | 10 | 10 | 9 | 9 | 10 | 9 |
+| 9. Shrink a helmet | 10 | 10 | 10 | 10 | 7 | 6.8 | 7 | 7 |
+| **Total** | **100** | **100** | **98.9** | **98.4** | **89.0** | **87.9** | **86.1** | **80.2** |
 
 ![Cross-sections of each model's rod block, chair feet and helmet](images/parts-compared.png)
 
 ## 2. What separated the models
 
-**Easy for everyone: parts fully described by dimensions.** All six got full marks on the drawer spacer, and five of
-six on the box and lid.
+**Easy for everyone: parts fully described by dimensions.** All seven got full marks on the drawer spacer, and six of
+seven on the box and lid.
 
 **Hard: problems the task doesn't mention.** The chair file stands tilted by 1.5° with feet at different heights, so
 only one foot touches the bed. The task only says to "inspect the model carefully".
@@ -70,13 +73,14 @@ only one foot touches the bed. The task only says to "inspect the model carefull
 | --- | :---: | :---: |
 | gemini-4-carbon | yes | 4 of 4 |
 | gpt-6.2-sol | no, cut the feet flat | 4 of 4 |
+| claude-opus-5.6 | yes | 4 of 4 |
 | inkling-2-mini | no, added blocks under three feet | 4 of 4 |
 | qwen4-35b-a3b | yes | 2 of 4 |
 | qwen3.8-flash-next | no | 1 of 4 |
 | qwen38-27b | no | 1 of 4 |
 
 **Hard: strengthening the helmet without changing its outside.** Scaled to 6 inches, its walls are about 0.6 mm thick,
-too thin to print well. Every model worked that out. Only the two cloud models added material strictly on the inside.
+too thin to print well. Every model worked that out. Only the three cloud models added material strictly on the inside.
 
 **Reading the notes provided.** Three of the four local models called the G-code's brim a skirt. `PRINTER.md` says
 that Cura labels both `;TYPE:SKIRT` and that a brim touches the part, which this one does.
@@ -87,6 +91,7 @@ note claiming something the file doesn't show:
 - qwen3.8-flash-next's helmet checks contained the same position error as the helmet.
 - inkling-2-mini's notes say its rod hole has a 45° roof. The hole is upside down.
 - qwen38-27b's notes say its lid lies flat. It is saved lip down.
+- claude-opus-5.6's notes say circle fits show six holes in the mystery part. It has five.
 
 ## 3. Model by model
 
@@ -110,6 +115,21 @@ note claiming something the file doesn't show:
 - **Fell short:** it cut the chair's feet flat instead of levelling the chair, so the chair still leans 1.5°. Its notes
   call the chair "already upright".
 - **Cost:** included in a Codex subscription.
+
+### claude-opus-5.6: 98.4
+
+- **Did well:**
+  - Finished in the fewest calls, 16, in a single 13-minute session.
+  - Levelled the chair and made all four feet flat.
+  - Filled the helmet with a solid core that stays inside the original surface and slightly behind the visor.
+  - Its G-code review recognised the brim, and also found the missing homing and parking moves.
+- **Fell short:**
+  - It counted six through holes in the mystery part instead of five. Missing triangles split one hole's outline in
+    two, and it counted both halves.
+  - Levelling also turned the chair 1.5° on the bed, which its notes don't mention. This is harmless for printing, but
+    the script compares outlines and took 0.6 points. Turned back, the chair matches the reference almost exactly.
+- **Cost:** about $1.48 by Hermes's estimate.
+- **Graded by the same model:** see [Limits](#6-limits-of-this-test).
 
 ### qwen4-35b-a3b: 89.0
 
@@ -163,8 +183,8 @@ note claiming something the file doesn't show:
 
 ## 4. Which one to use
 
-- **For work you'll print:** gemini-4-carbon or gpt-6.2-sol. gpt-6.2-sol is much faster. gemini-4-carbon was slightly
-  more thorough on the chair.
+- **For work you'll print:** any of the three cloud models. gpt-6.2-sol and claude-opus-5.6 are much faster.
+  gemini-4-carbon was slightly more thorough.
 - **Local, for simple parts from dimensions:** qwen3.8-flash-next. It had full marks on tasks 2–5 and finished them
   within about 10 minutes.
 - **Local, for mixed work:** qwen4-35b-a3b, if it can run long enough to finish.
@@ -196,6 +216,7 @@ Hermes skills earlier models had saved, were moved away first.
 | inkling-2-mini | `inkling` | SQv2-20 on Strata, 160K context |
 | gemini-4-carbon | same | Google API |
 | gpt-6.2-sol | same | OpenAI, through a Codex login |
+| claude-opus-5.6 | `claude-opus-5-6` | Anthropic API |
 
 All four local models ran on `devbox`, and are heavily compressed builds. The scores are for these builds, not the
 full-size models.
@@ -210,13 +231,16 @@ waiting for a person is left out. So are the calls Hermes makes after a run to s
 ## 6. Limits of this test
 
 - **One run per model.** Small differences in score mean little.
+- **Claude graded Claude.** Claude Opus 5.6, in Claude Code, wrote the test and graded every run, including its
+  own model's. All seven were scored by the same script, which was finished before the first run. The two deductions for
+  claude-opus-5.6 were checked by hand, and its score was left as the script gave it.
 - **Nothing was printed or opened in Cura.** Parts were judged by measurement only.
 - **The continues weren't equal.** qwen3.8-flash-next was also restarted twice, and qwen38-27b several times, by their
   own background jobs finishing. qwen38-27b's continue message also told it to restart itself if it was stopped again.
 - **Scores at the first stop** come from file times, except qwen4-35b-a3b's, which was graded at that point.
 - **The helmet score is generous.** Four of its ten points are for strong walls alone, so inkling-2-mini's buried helmet
   still gets 7.
-- **Two models reached or nearly reached the top.** A harder test would be needed to separate them.
+- **Three models reached or nearly reached the top.** A harder test would be needed to separate them.
 - **The answers are now public.** This page and `results/` give them away, so a model with web access could find them.
   Change the tasks before reusing the test.
 
