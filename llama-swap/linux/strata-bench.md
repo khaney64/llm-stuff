@@ -206,3 +206,24 @@ NVIDIA driver 580.196.07 (580.178.04 was loaded before the reboot on this day).
 | agent decode tok/s | 45.7 / 45.1 | 45.7 / 47.3 | 47.6 / 50.7 | noise |
 
 No change. 0.1.73 and 0.1.84 print the same `sm_89 (Ada): 17 speed switches on` line; 0.1.59 prints none.
+
+## 2026-12-31: engine 0.1.97 vs 0.1.84 (Strata 0.2.48)
+
+Same method and config (`terminal/strata-iq3_s.json`), warm-up discarded. Results: `bench/results/strata-ab-2026-12-31-llmserver/`.
+
+| Metric (median) | 0.1.84 fwd / rev | 0.1.97 fwd / rev | 0.1.97 vs 0.1.84 |
+|---|---|---|---|
+| 4K prompt tok/s | 1977 / 1976 | 2205 / 2204 | +12% |
+| 16K prompt tok/s | 2204 / 2205 | 2722 / 2719 | +23% |
+| 16K first token (s) | 7.33 / 7.32 | 5.94 / 5.95 | -19% |
+| chat decode tok/s | 44.4 / 44.4 | 54.7 / 53.2 | +23% / +20% |
+| chat first token (s) | 0.63 / 0.63 | 0.55 / 0.55 | -13% |
+| agent decode tok/s | 48.2 / 46.5 | 59.4 / 57.2 | +23% |
+| agent turn first token (s) | 2.56 / 2.56 | 2.33 / 2.34 | -9% |
+
+Faster everywhere, in both orders. 0.1.97 prints `sm_89 ADA (Lovelace): 29 speed switches on` (0.1.84: 17).
+`summary.md` says "none" for it only because the script's grep did not know the new wording (fixed afterwards).
+
+Limits: 0.1.97 also turns on automatic KV spill (`auto KV-spill: --kv-resident ...`) in the bench config, which leaves more
+VRAM for experts. llama-swap's profile already sets `--kv-resident 32768`, so its gain can be smaller; not measured.
+Some new default switches are not bit-exact (e.g. the W8A8 prefill GEMM). Answer quality was not measured.

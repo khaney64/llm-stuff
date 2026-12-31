@@ -1,7 +1,9 @@
 # Updating Strata (llama-swap setup)
 
 How to update the Strata checkout and engine so llama-swap runs the new version.
-Last done 2026-12-20: 0.2.29 / engine 0.1.73 → 0.2.35 / engine 0.1.84 (Control 0.1.85, no path changes).
+Last done 2026-12-31: 0.2.35 / engine 0.1.84 → 0.2.48 / engine 0.1.97 (Control 0.1.100, no path changes).
+Note: AGENTS.md's "engine 0.1.100" is for other model families; Qwen3.8-Flash-Next's cuda13 engine is 0.1.97.
+Before that 2026-12-20: 0.2.29 / engine 0.1.73 → 0.2.35 / engine 0.1.84 (Control 0.1.85, no path changes).
 Note: the 0.2.35 AGENTS.md says engine 0.1.85, but the feed's linux-x86_64-cuda-cuda13 engine is 0.1.84.
 Before that 2026-12-10: 0.2.24 / engine 0.1.72 → 0.2.29 / engine 0.1.73 (Control 0.1.78, no path changes).
 Note: the 0.2.29 AGENTS.md says engine 0.1.74, but the feed's linux-x86_64-cuda-cuda13 engine is 0.1.73.

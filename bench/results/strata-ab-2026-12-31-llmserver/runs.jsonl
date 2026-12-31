@@ -1,0 +1,5 @@
+{"label":"warmup1","engine":"0.1.84","env":"","start":"18:37:59","end":"18:40:38","mem_available_gib":58.8,"exit":0,"switches":"sm_89 (Ada): 17 speed switches on"}
+{"label":"fwd-0.1.84","engine":"0.1.84","env":"","start":"18:40:38","end":"18:43:12","mem_available_gib":58.7,"exit":0,"switches":"sm_89 (Ada): 17 speed switches on"}
+{"label":"fwd-0.1.97","engine":"0.1.97","env":"","start":"18:43:12","end":"18:45:53","mem_available_gib":58.9,"exit":0,"switches":""}
+{"label":"rev-0.1.97","engine":"0.1.97","env":"","start":"18:45:53","end":"18:48:08","mem_available_gib":59.0,"exit":0,"switches":""}
+{"label":"rev-0.1.84","engine":"0.1.84","env":"","start":"18:48:08","end":"18:50:41","mem_available_gib":59.0,"exit":0,"switches":"sm_89 (Ada): 17 speed switches on"}
